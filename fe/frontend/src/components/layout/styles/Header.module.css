@@ -1,0 +1,113 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-surface-neutral-primary);
+  border-bottom: 1px solid var(--color-line-neutral-secondary);
+}
+
+.inner {
+  max-width: 1280px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-24);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-24);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+  color: var(--color-foreground-neutral-primary);
+}
+
+.logoSub {
+  margin-left: calc(-1 * var(--spacing-2));
+  padding-top: var(--spacing-2);
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.nav {
+  display: flex;
+  gap: var(--spacing-8);
+}
+
+.navLink {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--spacing-12);
+  border-radius: var(--radius-8);
+  color: var(--color-foreground-neutral-secondary);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.navLink:hover {
+  background: var(--color-surface-neutral-tertiary);
+  color: var(--color-foreground-neutral-primary);
+}
+
+.active,
+.active:hover {
+  background: var(--color-surface-brand-subtle);
+  color: var(--color-foreground-brand-primary);
+}
+
+.actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.divider {
+  width: 1px;
+  height: 12px;
+  background: var(--color-line-neutral-primary);
+}
+
+.textAction {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-foreground-neutral-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.textAction:hover {
+  color: var(--color-foreground-neutral-primary);
+}
+
+.nickname {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-foreground-neutral-primary);
+}
+
+@media (max-width: 640px) {
+  .inner {
+    height: 56px;
+    padding: 0 var(--spacing-16);
+    gap: var(--spacing-12);
+  }
+
+  .logoSub,
+  .nav,
+  .nickname,
+  .divider {
+    display: none;
+  }
+}

@@ -1,0 +1,106 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-20);
+  border: 1px solid var(--color-line-neutral-tertiary);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-neutral-primary);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.number {
+  padding: var(--spacing-2) var(--spacing-8);
+  border-radius: var(--radius-6);
+  background: var(--color-surface-brand-subtle);
+  color: var(--color-foreground-brand-primary);
+}
+
+.badge {
+  padding: var(--spacing-2) var(--spacing-8);
+  border-radius: var(--radius-6);
+}
+
+.correct {
+  background: var(--color-surface-positive-primary);
+  color: var(--color-foreground-positive-primary);
+}
+
+.wrong {
+  background: var(--color-surface-negative-primary);
+  color: var(--color-foreground-negative-strong);
+}
+
+.muted {
+  background: var(--color-surface-neutral-secondary);
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.notice {
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.question {
+  color: var(--color-foreground-neutral-primary);
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
+
+.form {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+}
+
+.field {
+  flex: 1;
+}
+
+.submit {
+  height: 44px;
+  border-radius: var(--radius-12);
+}
+
+.status {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16);
+  border-radius: var(--radius-10);
+  background: var(--color-surface-neutral-tertiary);
+}
+
+.resultList {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+}
+
+.resultList dt {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.resultList dd {
+  margin: var(--spacing-2) 0 0;
+  color: var(--color-foreground-neutral-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

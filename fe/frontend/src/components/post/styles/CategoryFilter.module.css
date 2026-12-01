@@ -1,0 +1,29 @@
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+.option {
+  height: 32px;
+  padding: 0 var(--spacing-14);
+  border: 1px solid var(--color-line-neutral-primary);
+  border-radius: var(--radius-9999);
+  background: var(--color-surface-neutral-primary);
+  color: var(--color-foreground-neutral-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.option:hover {
+  color: var(--color-foreground-neutral-primary);
+  border-color: var(--color-line-neutral-primary);
+  background: var(--color-surface-neutral-tertiary);
+}
+
+.selected,
+.selected:hover {
+  border-color: var(--color-line-brand-primary);
+  background: var(--color-surface-brand-subtle);
+  color: var(--color-foreground-brand-primary);
+}

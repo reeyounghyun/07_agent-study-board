@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>[Spring Boot 3.2] 가상 스레드(Virtual Threads) 도입과 성능 최적화 가이드 - Montage</title>
+<!-- Tailwind CSS CDN with forms and container-queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration for customized design tokens -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            montage: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#172554',
+              primary: '#0d59e3',
+              dark: '#0f172a'
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'Courier New', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Font and Custom Utilities -->
+<style data-purpose="typography">
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+<style data-purpose="component-styles">
+    /* Subtle custom borders and interactive transitions */
+    .border-subtle {
+      border-color: #e2e8f0;
+    }
+    .badge-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-800">
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-50 bg-white border-b border-slate-200">
+<div class="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between">
+<!-- Left side: Brand Logo and Primary Nav -->
+<div class="flex items-center space-x-8">
+<a class="flex items-center space-x-2.5" href="#">
+<!-- Montage Brand Symbol -->
+<div class="w-8 h-8 rounded-lg bg-[#0d59e3] flex items-center justify-center text-white font-bold text-lg shadow-sm">
+            M
+          </div>
+<span class="text-xl font-bold tracking-tight text-slate-900">Montage</span>
+</a>
+<!-- Global Navigation Items -->
+<nav class="flex items-center space-x-6 text-[15px] font-medium pt-0.5">
+<a class="text-[#0d59e3] font-semibold pb-4 relative after:absolute after:bottom-[-2px] after:left-0 after:right-0 after:h-[2.5px] after:bg-[#0d59e3]" href="#">게시글 목록</a>
+<a class="text-slate-600 hover:text-slate-900 transition-colors pb-4" href="#">퀴즈 목록</a>
+<a class="text-slate-600 hover:text-slate-900 transition-colors pb-4" href="#">내 학습/복습</a>
+<a class="text-slate-600 hover:text-slate-900 transition-colors pb-4" href="#">카테고리</a>
+</nav>
+</div>
+<!-- Right side: Search, Creation Button, Alerts, Profile -->
+<div class="flex items-center space-x-4">
+<!-- Search Bar -->
+<div class="relative w-56">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500" placeholder="키워드 검색..." type="text"/>
+</div>
+<!-- Create Post Button -->
+<button class="inline-flex items-center px-3.5 py-1.5 text-xs font-semibold rounded-md text-white bg-[#0d59e3] hover:bg-blue-700 shadow-sm transition" type="button">
+<svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+          새 글 작성
+        </button>
+<!-- Notification Bell -->
+<button class="p-1.5 text-slate-500 hover:text-slate-700 rounded-full hover:bg-slate-100 relative" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<!-- User Profile Avatar and Logout -->
+<div class="flex items-center space-x-2 pl-2 border-l border-slate-200">
+<img alt="데브몽타주 프로필 사진" class="w-7 h-7 rounded-full border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCokmBNeO5vwszTHp4JXtJxhGUOJw--UJmg2R0z5v_ha7_NhfCkkOMRuTyqkqkBYrCtUE_hDak-b0t27xmlYyYnIMhk_0w_XbJe9-8s9uHATio9FHD3lpgJnxpDNxNgl4Iu82botGFyx95ZcDaQvUT4lHXAfCMD93AiLsMXQjGbH2BV4As_6bLdxwSvnCm7R_aidwiY9dmsTcakZapFFuKBEmd5WFgg63NOaUuFJVn8"/>
+<span class="text-xs font-medium text-slate-700">데브몽타주</span>
+<button class="text-xs text-slate-400 hover:text-slate-600 pl-1" type="button">로그아웃</button>
+</div>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: SubBreadcrumbBar -->
+<section class="bg-white border-b border-slate-200 py-2.5">
+<div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between text-xs">
+<!-- Breadcrumb Link & Post ID -->
+<div class="flex items-center space-x-2 text-slate-500">
+<a class="flex items-center hover:text-slate-800 transition" href="#">
+<svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          게시글 목록으로 돌아가기
+        </a>
+<span class="text-slate-300">•</span>
+<span class="font-mono text-slate-400">Post ID: 1042</span>
+</div>
+<!-- Quick Action Badges -->
+<div class="flex items-center space-x-2">
+<button class="inline-flex items-center px-3 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-full font-medium text-slate-700 transition">
+<span class="text-[#0d59e3] mr-1.5">⚡</span> AI 핵심 요약
+        </button>
+<button class="inline-flex items-center px-3 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-full font-medium text-slate-700 transition">
+<span class="text-amber-500 mr-1.5">📝</span> 퀴즈 챌린지 (3)
+        </button>
+<button class="inline-flex items-center px-3 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-full font-medium text-slate-700 transition">
+<span class="text-slate-500 mr-1.5">💬</span> 댓글 (2)
+        </button>
+</div>
+</div>
+</section>
+<!-- END: SubBreadcrumbBar -->
+<!-- BEGIN: MainContentContainer -->
+<main class="max-w-[1280px] mx-auto px-6 py-8 flex-1 grid grid-cols-12 gap-8 items-start">
+<!-- BEGIN: LeftArticleColumn -->
+<div class="col-span-8 space-y-8">
+<!-- Article Card Wrapper -->
+<article class="bg-white rounded-xl border border-slate-200 shadow-sm p-8" data-purpose="article-container">
+<!-- Header Metadata & Action Tools -->
+<div class="flex items-center justify-between pb-4 border-b border-slate-100">
+<!-- Categories & Read Time -->
+<div class="flex items-center space-x-2">
+<span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-[#0d59e3] text-white">Backend</span>
+<span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-600">Category #2</span>
+<span class="text-xs text-slate-400 flex items-center pl-1">
+<svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              6분 읽기
+            </span>
+</div>
+<!-- Utility Buttons -->
+<div class="flex items-center space-x-1.5 text-xs text-slate-500">
+<button class="px-2.5 py-1 border border-slate-200 rounded hover:bg-slate-50 inline-flex items-center">
+<span class="mr-1">🔖</span> 북마크
+            </button>
+<button class="px-2.5 py-1 border border-slate-200 rounded hover:bg-slate-50 inline-flex items-center">
+<span class="mr-1">↗</span> 공유하기
+            </button>
+<button class="px-2.5 py-1 border border-slate-200 rounded hover:bg-slate-50 inline-flex items-center">
+<span class="mr-1">✏️</span> 수정
+            </button>
+<button class="px-2.5 py-1 border border-slate-200 rounded hover:bg-slate-50 inline-flex items-center text-red-500 hover:text-red-700">
+<span class="mr-1">🗑️</span> 삭제
+            </button>
+</div>
+</div>
+<!-- Article Headline -->
+<h1 class="text-2xl font-bold tracking-tight text-slate-900 mt-5 mb-5 leading-snug">
+          [Spring Boot 3.2] 가상 스레드(Virtual Threads) 도입과 성능 최적화 가이드
+        </h1>
+<!-- Author Profile Bar -->
+<div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-lg border border-slate-100 text-xs text-slate-500 mb-8">
+<div class="flex items-center space-x-3">
+<img alt="tech_guru avatar" class="w-9 h-9 rounded-full border border-slate-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-llCBS7XZGWvruj8j7bQGO7LT8pFp-y0n2AwlVlvWDY89f6YccddQemCKpvppPmgMA3eaRHQzlWn2EKeWGLkLb2zirCnvtKxIbPGjs-B3tpUB5bCcv5ViDPPVqB7c2N26hujoGAbYz8RmHfIhynWXq_QOn5t_YDw8vGgKnumTjS6yH-Al4iaDJCIwaCcwlFFNuZ-eLaVWgJqaQ4pExYj7rVOMKXZY0rNokMgeRtUn"/>
+<div>
+<div class="flex items-center space-x-1.5">
+<span class="font-bold text-slate-800">tech_guru</span>
+<span class="bg-blue-100 text-blue-700 text-[10px] font-semibold px-1.5 py-0.2 rounded">Author #102</span>
+</div>
+<p class="text-[11px] text-slate-500">Senior Backend Architect</p>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<span>📅 작성: 2025.02.18</span>
+<span>🔄 수정: 2025.02.18</span>
+<a class="inline-flex items-center text-blue-600 hover:underline" href="#">
+<span class="mr-1">🔗</span> 원문 출처: spring.io blog
+            </a>
+</div>
+</div>
+<!-- Article Rich Body Text -->
+<div class="prose max-w-none text-slate-700 text-sm leading-relaxed space-y-6">
+<p>
+            Java 21의 공식 LTS 릴리스와 함께 정식 도입된 <strong>Project Loom의 가상 스레드(Virtual Threads)</strong>는 전통적인 리액티브(Reactive) 논블로킹 프로그래밍 패러다임이 주던 코드 복잡성(Callback Hell, 디버깅 난도 상승) 없이도, 기존의 친숙한 명령형 동기식(Thread-per-request) 모델을 유지하면서 압도적인 처리량을 달성할 수 있는 획기적인 기술입니다.
+          </p>
+<!-- Benchmark Highlight Box -->
+<div class="bg-slate-50 border-l-4 border-blue-600 p-4 rounded-r-md text-xs space-y-2">
+<div class="flex items-center text-slate-900 font-bold">
+<span class="mr-1.5">📊</span> 동시 요청 10,000건 I/O 블로킹 처리량 벤치마크 결과
+            </div>
+<p class="text-slate-600 leading-normal">
+              동일 하드웨어 사양(4 Core, 8GB RAM, 50ms 지연) 환경에서 진행한 I/O 블로킹 부하 테스트에 따르면, 기존 톰캣 기반 플랫폼 스레드는 200개 스레드 풀 한계로 인해 약 1,240 RPS 수준에서 병목이 발생했습니다. 반면 Spring WebFlux는 논블로킹 이벤트 루프를 통해 9,850 RPS를 기록했으며, <strong>Spring Boot 3.2 기반 가상 스레드는 복잡한 비동기 리액티브 코드 작성 없이도 11,400 RPS를 달성</strong>하여 기존 대비 약 820% 이상의 압도적인 처리량 개선 효과를 입증했습니다.
+            </p>
+</div>
+<h3 class="text-base font-bold text-slate-900 pt-3">1. 기존 OS 스레드 모델의 한계와 Virtual Thread의 추상화 구조</h3>
+<p>
+            전통적인 Java 스레드는 운영체제(OS)의 커널 스레드와 1:1로 매핑되는 <strong>Platform Thread</strong> 구조를 가집니다. 스레드 하나당 약 1MB 이상의 스택 메모리를 점유하며, 문맥 교환(Context Switching) 비용이 발생하여 2,000~3,000개 이상의 스레드를 띄우면 JVM 메모리 고갈(OOM)이나 CPU 오버헤드로 인해 시스템이 정체됩니다.
+          </p>
+<p>
+            반면 가상 스레드는 JVM 내부에서 관리되는 <strong>사용자 모드 스레드(User-mode Thread)</strong>입니다. I/O 블로킹이 발생하는 순간, 가상 스레드는 실제 연산을 수행하던 밑바탕의 캐리어 스레드(Carrier Thread - ForkJoinPool의 OS 스레드)에서 마운트 해제(Unmount)되고, 힙 메모리에 스택 프레임을 저장한 뒤 대기합니다. 이후 I/O 완료 이벤트가 감지되면 즉시 비어있는 캐리어 스레드에 재마운트(Mount)되어 실행을 재개합니다.
+          </p>
+<!-- Concept Callout Box -->
+<div class="bg-[#f8fafc] border border-slate-200 rounded-lg p-4 text-xs space-y-2">
+<h4 class="font-bold text-slate-900">가상 스레드 생성 방식과 실행 메커니즘</h4>
+<p class="text-slate-600">
+              실제 애플리케이션에서는 주로 <code class="bg-slate-200 px-1 py-0.5 rounded text-blue-700">Thread.ofVirtual().name(...).start()</code> 와 같은 빌더 API를 활용하거나, 표준 병렬 분기 환경에서는 <code class="bg-slate-200 px-1 py-0.5 rounded text-blue-700">Executors.newVirtualThreadPerTaskExecutor()</code> 팩토리 메서드를 통해 작업 단위마다 경량 가상 스레드를 할당하는 방식을 취합니다.
+            </p>
+<p class="text-slate-600">
+              자바의 <code class="bg-slate-200 px-1 py-0.5 rounded text-blue-700">try-with-resources</code> 구조와 결합할 경우, 블록 종료 시점에 수만 개의 가상 태스크 완료를 안전하게 대기(Structured Concurrency)할 수 있으며, I/O 블로킹이 감지되면 캐리어 스레드를 자동으로 양보하고 복귀하는 흐름이 내부 런타임 차원에서 매끄럽게 수행됩니다.
+            </p>
+</div>
+<h3 class="text-base font-bold text-slate-900 pt-3">2. 실무 도입 시 반드시 점검해야 할 '스레드 고정(Pinning)' 함정</h3>
+<p>
+            가상 스레드가 무조건적인 은총알(Silver Bullet)은 아닙니다. 레거시 라이브러리나 코드베이스 내부에서 <code class="bg-slate-200 px-1 py-0.5 rounded text-red-600 font-semibold">synchronized</code> 블록이나 메서드 내부에서 블로킹 I/O를 수행할 경우, 가상 스레드가 캐리어 스레드에 <strong>고정(Pinned)</strong>되어 마운트 해제되지 못합니다. 이 경우 캐리어 스레드 풀이 고갈되어 전체 처리량이 급격히 붕괴될 수 있으므로 <code class="bg-slate-200 px-1 py-0.5 rounded text-blue-700">ReentrantLock</code>으로 리팩토링해야 합니다.
+          </p>
+</div>
+<!-- Tags List -->
+<div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap gap-2 text-xs">
+<span class="text-slate-400 mr-1 self-center">태그:</span>
+<span class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1 rounded cursor-pointer transition">#Java21</span>
+<span class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1 rounded cursor-pointer transition">#SpringBoot3</span>
+<span class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1 rounded cursor-pointer transition">#VirtualThreads</span>
+<span class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1 rounded cursor-pointer transition">#Concurrency</span>
+<span class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1 rounded cursor-pointer transition">#Performance</span>
+</div>
+<!-- Post Stats Counter -->
+<div class="mt-4 flex items-center space-x-4 text-xs text-slate-400">
+<span class="flex items-center">👁️ 조회수 1,429회</span>
+<span class="flex items-center">🤍 추천 88</span>
+</div>
+</article>
+<!-- BEGIN: InteractiveQuizSection -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6" data-purpose="quiz-section">
+<!-- Header -->
+<div class="flex items-center justify-between pb-4 border-b border-slate-100">
+<div class="flex items-center space-x-2">
+<div class="w-7 h-7 rounded-full bg-blue-50 text-[#0d59e3] flex items-center justify-center text-sm font-bold">
+              📍
+            </div>
+<div>
+<div class="flex items-center space-x-2">
+<h3 class="font-bold text-slate-900 text-sm">학습 성취도 확인 퀴즈</h3>
+<span class="bg-slate-100 text-slate-600 text-[10px] font-semibold px-2 py-0.5 rounded-full">총 3문제</span>
+</div>
+<p class="text-[11px] text-slate-400">아티클의 핵심 지식을 인출(Retrieval)하고 AI 채점을 통해 즉각적인 피드백을 받아보세요.</p>
+</div>
+</div>
+<button class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-xs font-medium text-slate-700 transition inline-flex items-center">
+<span class="mr-1 text-slate-400">+</span> AI 퀴즈 추가 생성 <span class="text-[10px] text-slate-400 ml-1">(POST /quizzes)</span>
+</button>
+</div>
+<!-- Question List Container -->
+<div class="mt-6 space-y-6">
+<!-- Question 1: Graded/Solved Card -->
+<div class="border border-blue-200 bg-blue-50/20 rounded-lg p-5">
+<div class="flex items-center justify-between text-xs pb-3">
+<div class="flex items-center space-x-2">
+<span class="bg-blue-600 text-white font-semibold text-[11px] px-2 py-0.5 rounded flex items-center">
+<svg class="w-3 h-3 mr-1" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path></svg>
+                  정답 완료
+                </span>
+<span class="font-bold text-slate-800 text-sm">문제 1. [Spring Boot 3.2 설정]</span>
+</div>
+<span class="text-slate-400 font-mono text-[11px]">배점: 10점 (Quiz #401)</span>
+</div>
+<p class="text-xs text-slate-700 mt-1 mb-3 leading-relaxed">
+              Spring Boot 3.2에서 Virtual Thread를 톰캣(Tomcat) 및 비동기 작업에 전면 활성화하기 위해 <code class="bg-slate-100 px-1 py-0.5 rounded text-blue-600 font-mono">application.properties</code> 에 선언해야 하는 설정 프로퍼티는 무엇인가요?
+            </p>
+<!-- User Submitted Answer Display -->
+<div class="bg-white border border-slate-200 rounded p-3 flex items-center justify-between mb-3">
+<div class="text-xs font-mono">
+<span class="text-slate-400 select-none mr-2">제출한 답변:</span>
+<span class="font-semibold text-slate-800">spring.threads.virtual.enabled=true</span>
+</div>
+<button class="text-xs text-slate-500 hover:text-slate-700 flex items-center font-medium">
+<span class="mr-1">💬</span> 정답 해설 가리기
+              </button>
+</div>
+<!-- Graded AI Result Box -->
+<div class="bg-[#f0fdf4] border border-green-200 rounded p-3 text-xs space-y-1">
+<div class="flex items-center text-green-700 font-bold space-x-1.5">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path></svg>
+<span>정답입니다! (+10점 획득)</span>
+<span class="text-[10px] text-green-600 font-normal ml-1">AI Evaluator 채점 일치율 100%</span>
+</div>
+<p class="text-slate-600 text-[11px] leading-relaxed pt-1">
+                Spring Boot 3.2+에서는 <code class="bg-green-100/60 px-1 py-0.2 rounded font-mono text-green-800">spring.threads.virtual.enabled=true</code> 옵션 단 하나만으로 내장 톰캣 서블릿 실행자(Tomcat ProtocolHandler Executor)와 @Async 태스크 실행자 전체가 가상 스레드 기반으로 자동 교체됩니다.
+              </p>
+</div>
+</div>
+<!-- Question 2: In-Progress Card -->
+<div class="border border-slate-200 rounded-lg p-5">
+<div class="flex items-center justify-between text-xs pb-3">
+<div class="flex items-center space-x-2">
+<span class="bg-slate-100 text-slate-600 font-semibold text-[11px] px-2 py-0.5 rounded flex items-center">
+<span class="w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>
+                  풀이 대기 중
+                </span>
+<span class="font-bold text-slate-800 text-sm">문제 2. [아키텍처 메모리 누수 방지]</span>
+</div>
+<span class="text-slate-400 font-mono text-[11px]">배점: 15점 (Quiz #402)</span>
+</div>
+<p class="text-xs text-slate-700 mt-1 mb-4 leading-relaxed">
+              가상 스레드 환경에서 기존 레거시 패턴처럼 <code class="bg-slate-100 px-1 py-0.5 rounded text-blue-600 font-mono">ThreadLocal</code> 변수에 무거운 캐시 객체나 대용량 버퍼를 무분별하게 바인딩할 경우 초래될 수 있는 주요 시스템 위험은 무엇인가요?
+            </p>
+<!-- Text Input and Grade Submission -->
+<div class="flex gap-2 mb-2">
+<input class="flex-1 text-xs border border-slate-200 rounded px-3 py-2 bg-slate-50 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500" placeholder="답변을 입력하세요... (예: 수백만 개의 가상 스레드 생성 시 극심한 힙 메모리 OO)" type="text"/>
+<button class="bg-[#0d59e3] hover:bg-blue-700 text-white font-medium text-xs px-4 py-2 rounded transition flex items-center whitespace-nowrap">
+<span class="mr-1">▶</span> 제출 및 채점 <span class="text-[10px] opacity-75 ml-1">(POST /grade)</span>
+</button>
+</div>
+<div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+<button class="hover:text-slate-600 flex items-center">
+<span class="mr-1">💡</span> 힌트 보기
+              </button>
+<span>제출 즉시 LLM이 유사의미를 채점합니다</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: InteractiveQuizSection -->
+<!-- BEGIN: CommentsDiscussionSection -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6" data-purpose="comments-section">
+<!-- Header -->
+<div class="flex items-center justify-between pb-4 border-b border-slate-100">
+<div class="flex items-center space-x-2">
+<h3 class="font-bold text-slate-900 text-sm">의견 및 댓글 토론</h3>
+<span class="text-xs text-slate-400">댓글 2개 (totalElements: 2)</span>
+</div>
+<button class="text-xs text-slate-500 hover:text-slate-800 flex items-center border border-slate-200 px-2 py-1 rounded">
+<span class="mr-1">⇅</span> 등록순
+          </button>
+</div>
+<!-- Add Comment Input Box -->
+<div class="mt-4 bg-slate-50 border border-slate-200 rounded-lg p-4">
+<div class="flex items-start space-x-3">
+<img alt="내 아바타" class="w-8 h-8 rounded-full border border-slate-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGfJqDKGonieEHcOkWc-0eobLm_qDcwNtdFfAdwuP-vtfVQpa0G3jN3fB4WJiJQEpZWhs02cMn0hJbRz9Op2crIUBpHYApggB-A1uwzsUDKXUJNiY3at5zk5UmKjd2vOBLGZbgXVIrs2kVH2RzdXJRQt6GYPz40e2US7jBtO5StoOa3WknZFElsELMaUyxbdsB4UO7dsgKFQdT_-njuJSBGhuXrk7fhrlrIncjaefu"/>
+<div class="flex-1">
+<textarea class="w-full text-xs p-3 rounded-md border border-slate-200 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500" placeholder="이 글에 대한 생각이나 질문을 남겨보세요... (마크다운 지원)" rows="3"></textarea>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-[11px] text-slate-400 flex items-center">
+<span class="mr-1">🔤</span> Markdown 지원  •  비방/광고성 댓글은 사전 안내 없이 삭제될 수 있습니다.
+                </span>
+<button class="px-4 py-1.5 bg-[#0d59e3] hover:bg-blue-700 text-white font-semibold text-xs rounded transition flex items-center">
+<span class="mr-1">💬</span> 댓글 등록
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Comments List -->
+<div class="mt-6 space-y-4">
+<!-- Comment #1 -->
+<div class="border border-slate-100 bg-slate-50/50 rounded-lg p-4">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center space-x-2">
+<div class="w-7 h-7 rounded-full bg-slate-700 text-white font-bold text-xs flex items-center justify-center">
+                  CR
+                </div>
+<div>
+<span class="font-bold text-xs text-slate-800">cloud_runner</span>
+<span class="ml-1.5 px-1.5 py-0.2 bg-slate-200 text-slate-600 rounded text-[10px]">DevOps Engineer</span>
+</div>
+</div>
+<div class="flex items-center space-x-1.5 text-xs text-slate-400">
+<button class="hover:text-slate-600">수정</button>
+<span>•</span>
+<button class="hover:text-slate-600">삭제</button>
+</div>
+</div>
+<p class="text-[11px] text-slate-400 mb-2">2025.02.18 14:22:10 (Comment #901)</p>
+<p class="text-xs text-slate-700 leading-relaxed mb-3">
+              실제 운영계에서 기존 RDB(PostgreSQL)의 JDBC 커넥션 풀(HikariCP)과 결합했을 때, DB 커넥션 획득 대기로 인한 캐리어 스레드 핀(Pin) 현상이나 데드락 문제에 대한 대응 팁이 궁금합니다.
+            </p>
+<div class="flex items-center space-x-3 text-xs text-slate-500">
+<button class="hover:text-blue-600 flex items-center">
+<span class="mr-1">👍</span> 좋아요 4
+              </button>
+<button class="hover:text-slate-700 flex items-center">
+<span class="mr-1">↩</span> 답글 작성
+              </button>
+</div>
+<!-- Nested Reply -->
+<div class="mt-3 ml-6 pl-4 border-l-2 border-blue-400 bg-blue-50/30 rounded-r-md p-3">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center space-x-2">
+<img alt="tech_guru" class="w-6 h-6 rounded-full border border-slate-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfbWCXhRDxbWSAw2T0dsRBs4C8CiVX0tAPa_cc7DW8hBdh49fE-x0oa_vNp8i9CfwHBcII5HFDu4fodhwL9Mi4bDRpOnlZVJoV3d9iX9Dprk1oR1OFQbQVlhYbnvcy2ibMUA1BluyfKfRhCJxNTHdktn-gcXcEdUvlN989SVpCi08uubXd84O-ZN7OQQro-SzQPTXNcqmLdyRMk62vsk0VcQ7WpAa-2xn3uTu8YJ0E"/>
+<span class="font-bold text-xs text-slate-800">tech_guru</span>
+<span class="bg-[#0d59e3] text-white text-[10px] font-semibold px-1.5 py-0.2 rounded">작성자</span>
+</div>
+<div class="flex items-center space-x-1.5 text-xs text-slate-400">
+<button class="hover:text-slate-600">수정</button>
+<span>•</span>
+<button class="hover:text-slate-600">삭제</button>
+</div>
+</div>
+<p class="text-[10px] text-slate-400 mb-2">2025.02.18 14:45:30 (Comment #902)</p>
+<p class="text-xs text-slate-700 leading-relaxed mb-2.5">
+                좋은 질문입니다! HikariCP 5.1.0 이상 버전에서는 내부 락 구조가 <code class="bg-white border border-blue-100 text-blue-700 px-1 py-0.2 rounded font-mono text-[11px]">ReentrantLock</code> 으로 전면 현대화되어 캐리어 스레드가 핀(Pinned)되지 않고 안전하게 블로킹 대기합니다. 다만 주의할 점은 가상 스레드가 10만 개 뜬다고 해서 DB 커넥션 풀을 10만 개로 늘리면 DB 인스턴스가 터지므로, 커넥션 풀 사이즈는 기존처럼 30~50개 선에서 유지하고 큐잉(Queueing) 방식으로 처리해야 최적의 성능을 냅니다.
+              </p>
+<div class="flex items-center space-x-3 text-xs text-slate-500">
+<button class="hover:text-blue-600 flex items-center">
+<span class="mr-1">👍</span> 좋아요 12
+                </button>
+<button class="hover:text-slate-700 flex items-center">
+<span class="mr-1">↩</span> 답글 작성
+                </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: CommentsDiscussionSection -->
+</div>
+<!-- END: LeftArticleColumn -->
+<!-- BEGIN: RightStickySidebar -->
+<aside class="col-span-4 space-y-6 sticky top-24" data-purpose="sidebar-widgets">
+<!-- AI 3-Line Summary Card -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5" data-purpose="ai-summary-widget">
+<div class="flex items-center justify-between pb-3 border-b border-slate-100">
+<div class="flex items-center space-x-1.5">
+<span class="text-blue-600 font-bold text-sm">✨ AI 3줄 핵심 요약</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-mono">GPT-4o</span>
+</div>
+<p class="text-[11px] text-slate-400 mt-2.5 mb-3 leading-normal">
+          현재 기억 생성할 때 글 전체의 핵심 명제를 3가지 단위로 수용했습니다.
+        </p>
+<!-- 3 Summary Points -->
+<ol class="space-y-2.5">
+<li class="flex items-start text-xs text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+<span class="w-4 h-4 rounded-full bg-blue-600 text-white font-bold text-[10px] flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">1</span>
+<span class="leading-relaxed"><strong>JWT 토큰 발급 및 OncePerRequestFilter</strong>를 통한 요청 무결성 유효성 검증 체계 구현</span>
+</li>
+<li class="flex items-start text-xs text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+<span class="w-4 h-4 rounded-full bg-blue-600 text-white font-bold text-[10px] flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">2</span>
+<span class="leading-relaxed"><strong>Access Token 탈취 대비 Refresh Token</strong> 무효화 전략 및 Redis TTL 블랙리스트 적용 기반</span>
+</li>
+<li class="flex items-start text-xs text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+<span class="w-4 h-4 rounded-full bg-blue-600 text-white font-bold text-[10px] flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">3</span>
+<span class="leading-relaxed">비인가/만료 사용자인가를 우아하게 제어하기 위한 <strong>AuthenticationEntryPoint</strong> 커스텀 구현</span>
+</li>
+</ol>
+<!-- Summary Refresh Button -->
+<button class="mt-4 w-full py-2 bg-white hover:bg-slate-50 border border-slate-200 rounded text-xs font-medium text-slate-600 transition flex items-center justify-center">
+<svg class="w-3.5 h-3.5 mr-1.5 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          AI 요약 새로고침
+        </button>
+</section>
+<!-- Spaced Repetition (Ebbinghaus) Card -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-purpose="ebbinghaus-quiz-widget">
+<!-- Header Banner -->
+<div class="bg-[#1e40af] text-white px-4 py-2 flex items-center justify-between text-xs font-medium">
+<div class="flex items-center space-x-1.5">
+<span>🛡️</span>
+<span>에빙하우스 망각 곡선 케어</span>
+</div>
+<span class="bg-blue-900/60 text-[10px] px-1.5 py-0.5 rounded uppercase font-semibold">RECALL</span>
+</div>
+<div class="p-5">
+<h4 class="font-bold text-slate-900 text-sm mb-1">AI 복습 퀴즈</h4>
+<p class="text-[11px] text-slate-500 leading-snug mb-4">
+            이 글을 바탕으로 생성된 퀴즈가 <strong>3개</strong> 있습니다. 망각하기 전 지금 바로 인출 연습을 해볼까요?
+          </p>
+<!-- 3-Column Quick Quiz Badges -->
+<div class="grid grid-cols-3 gap-2 mb-4">
+<div class="bg-slate-50 border border-slate-200 rounded p-2 text-center">
+<div class="text-[10px] font-bold text-slate-400">Q1</div>
+<div class="text-xs font-semibold text-slate-700 truncate">토큰 발급</div>
+</div>
+<div class="bg-slate-50 border border-slate-200 rounded p-2 text-center">
+<div class="text-[10px] font-bold text-slate-400">Q2</div>
+<div class="text-xs font-semibold text-slate-700 truncate">세션 정책</div>
+</div>
+<div class="bg-slate-50 border border-slate-200 rounded p-2 text-center">
+<div class="text-[10px] font-bold text-slate-400">Q3</div>
+<div class="text-xs font-semibold text-slate-700 truncate">Redis TTL</div>
+</div>
+</div>
+<!-- Quiz Start CTA -->
+<button class="w-full py-2.5 bg-[#0d59e3] hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition flex items-center justify-center shadow-sm">
+            복습 퀴즈 시작하기  →
+          </button>
+<!-- Retention Metric & Progress -->
+<div class="mt-5 pt-4 border-t border-slate-100">
+<div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+<span>나의 망각 방어율</span>
+<span class="text-[#0d59e3] text-sm">88%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-[#0d59e3] h-full rounded-full" style="width: 88%;"></div>
+</div>
+<div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-400">
+<span>최근 퀴즈 정답: 3/3 문제</span>
+<span>다음 추천 주기: 7일 뒤</span>
+</div>
+</div>
+</div>
+</section>
+</aside>
+<!-- END: RightStickySidebar -->
+</main>
+<!-- END: MainContentContainer -->
+<!-- BEGIN: MainFooter -->
+<footer class="bg-white border-t border-slate-200 mt-16 py-8" data-purpose="site-footer">
+<div class="max-w-[1280px] mx-auto px-6">
+<!-- Top Row: Brand & Links -->
+<div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-100 gap-4">
+<div class="flex items-center space-x-3">
+<div class="w-7 h-7 rounded-md bg-[#0d59e3] flex items-center justify-center text-white font-bold text-sm">
+            M
+          </div>
+<div>
+<span class="font-bold text-base text-slate-900 mr-2">Montage</span>
+<span class="text-xs text-slate-400">지식을 기록하고 AI 요약과 퀴즈로 학습하는 개발자 지식 플랫폼</span>
+</div>
+</div>
+<nav class="flex items-center space-x-5 text-xs text-slate-500">
+<a class="hover:text-slate-800 transition" href="#">서비스 소개</a>
+<a class="hover:text-slate-800 transition" href="#">이용약관</a>
+<a class="hover:text-slate-800 transition font-semibold text-slate-700" href="#">개인정보처리방침</a>
+<a class="hover:text-slate-800 transition" href="#">API 명세</a>
+<a class="hover:text-slate-800 transition" href="#">GitHub</a>
+</nav>
+</div>
+<!-- Bottom Row: Copyright & Tagline -->
+<div class="pt-5 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400">
+<p>© 2025 Montage Inc. All rights reserved.</p>
+<p class="text-[11px] text-slate-400 mt-2 md:mt-0">Built with Knowledge &amp; AI Intelligence</p>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+</body></html>

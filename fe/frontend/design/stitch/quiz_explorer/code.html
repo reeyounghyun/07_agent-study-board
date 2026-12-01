@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Montage - 퀴즈 목록</title>
+<!-- Tailwind CSS CDN with forms & container queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Pretendard Font CDN for high-fidelity Korean typography matching -->
+<link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+<style data-purpose="typography">
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      letter-spacing: -0.015em;
+    }
+  </style>
+<style data-purpose="custom-utilities">
+    /* Subtle custom borders and tints */
+    .border-subtle {
+      border-color: #E7EAF0;
+    }
+    .bg-canvas {
+      background-color: #F8F9FC;
+    }
+    .montage-blue {
+      background-color: #0E56D9;
+    }
+    .montage-blue-text {
+      color: #0E56D9;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FC] text-[#1E232A] min-h-screen flex flex-col justify-between antialiased">
+<!-- BEGIN: MainHeader -->
+<header class="bg-white border-b border-[#EAECF0] sticky top-0 z-50">
+<div class="max-w-[1280px] mx-auto px-6 h-[64px] flex items-center justify-between">
+<!-- Logo & Navigation Tabs -->
+<div class="flex items-center space-x-9 h-full">
+<a class="flex items-center space-x-2 text-[#101828]" href="#">
+<div class="w-7 h-7 bg-[#0E56D9] rounded-lg flex items-center justify-center text-white font-bold text-sm tracking-tight shadow-sm">
+            M
+          </div>
+<span class="font-bold text-[19px] tracking-tight text-[#101828]">Montage</span>
+</a>
+<!-- Main Navigation Links -->
+<nav class="flex items-center space-x-7 h-full text-[14.5px] font-medium text-[#4B5565]">
+<a class="h-full flex items-center hover:text-[#101828] transition-colors" href="#">게시글 목록</a>
+<a class="h-full flex items-center text-[#0E56D9] font-bold border-b-2 border-[#0E56D9] px-0.5" href="#">퀴즈 목록</a>
+<a class="h-full flex items-center hover:text-[#101828] transition-colors" href="#">내 학습/복습</a>
+<a class="h-full flex items-center hover:text-[#101828] transition-colors" href="#">카테고리</a>
+</nav>
+</div>
+<!-- Search, Action Buttons & User Profile -->
+<div class="flex items-center space-x-3.5">
+<!-- Search Input -->
+<div class="relative w-[190px]">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#98A2B3]">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<input class="w-full bg-[#F2F4F7] text-[13px] text-[#344054] placeholder-[#98A2B3] rounded-lg pl-9 pr-3 py-1.5 border-none focus:ring-1 focus:ring-[#0E56D9] focus:bg-white transition-all h-[36px]" placeholder="키워드 검색..." type="text"/>
+</div>
+<!-- Write Post Button -->
+<button class="inline-flex items-center px-3.5 py-1.5 bg-[#0E56D9] text-white text-[13.5px] font-semibold rounded-lg hover:bg-blue-700 transition shadow-sm h-[36px] space-x-1.5" type="button">
+<svg class="w-3.5 h-3.5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>새 글 작성</span>
+</button>
+<!-- Notification Bell -->
+<button class="p-2 text-[#475467] hover:text-[#101828] rounded-full hover:bg-gray-100 transition" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- User Profile Area -->
+<div class="flex items-center space-x-2.5 pl-2 border-l border-gray-200">
+<img alt="사용자 프로필 이미지" class="w-8 h-8 rounded-full border border-gray-200 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYvboHkGZvZfwlzSF1KnVV1wnRUwzX-rQIoIlW6ecHnEXY1ZxXij9uSKNNDmFxJsLfsJaCXpJXhOX11injFMsTRM35jkv9L9t6LY2GagDIBED2Foc8goTgPv3ub5raP-ZPjMPMwzMF-VcHATJq_cgssGHOzQmBCZ-bNUOcotDLZTe-RGjB5DuxUKWAXPnpV_B3WN5m5kGYXswzHP2uH9eCS0DLSg3TxW_cSJsnHGpU"/>
+<span class="text-[13.5px] font-semibold text-[#1E232A]">데브몽타주</span>
+<button class="text-[12px] text-[#98A2B3] hover:text-[#667085] ml-0.5" type="button">로그아웃</button>
+</div>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent -->
+<main class="max-w-[1280px] w-full mx-auto px-6 py-8 flex-grow">
+<!-- Hero Banner & Overall Stats -->
+<div class="flex items-center justify-between mb-7">
+<!-- Title & Subtitle -->
+<div>
+<div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11.5px] font-medium bg-[#E8EEFD] text-[#0E56D9] mb-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#0E56D9]"></span>
+<span>AI Quiz Challenge</span>
+</div>
+<h1 class="text-[27px] font-bold text-[#101828] tracking-tight leading-snug">
+          퀴즈로 지식을 점검하세요
+        </h1>
+<p class="text-[14px] text-[#667085] mt-1.5">
+          게시글에서 AI가 생성한 퀴즈를 풀고, 틀린 문제는 복습 일정에 자동으로 추가됩니다
+        </p>
+</div>
+<!-- Quick Stats Counters -->
+<div class="flex items-center space-x-3.5">
+<!-- Stat Card 1 -->
+<div class="bg-white border border-[#EAECF0] rounded-xl px-5 py-3 w-[124px] shadow-sm">
+<p class="text-[11.5px] font-medium text-[#667085]">전체 퀴즈</p>
+<div class="mt-1 flex items-baseline">
+<span class="text-[22px] font-bold text-[#101828] leading-tight">3,420</span>
+<span class="text-[12px] font-normal text-[#667085] ml-1">개</span>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-white border border-[#EAECF0] rounded-xl px-5 py-3 w-[124px] shadow-sm">
+<p class="text-[11.5px] font-medium text-[#667085]">오늘 푼 문제</p>
+<div class="mt-1 flex items-baseline">
+<span class="text-[22px] font-bold text-[#101828] leading-tight">12</span>
+<span class="text-[12px] font-normal text-[#667085] ml-1">문항</span>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-white border border-[#EAECF0] rounded-xl px-5 py-3 w-[124px] shadow-sm">
+<p class="text-[11.5px] font-medium text-[#667085]">내 평균 정답률</p>
+<div class="mt-1 flex items-baseline">
+<span class="text-[22px] font-bold text-[#101828] leading-tight">78</span>
+<span class="text-[12px] font-normal text-[#667085] ml-0.5">%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Container Card -->
+<div class="bg-white border border-[#EAECF0] rounded-2xl p-6 shadow-sm">
+<!-- Category Badges / Filter Chips -->
+<div class="flex items-center space-x-2 overflow-x-auto pb-1 mb-6 text-[13.5px]">
+<button class="px-4 py-1.5 rounded-full border border-[#0E56D9] text-[#0E56D9] bg-[#F2F6FE] font-medium whitespace-nowrap" type="button">
+          전체 보기
+        </button>
+<button class="px-4 py-1.5 rounded-full border border-[#E4E7EC] text-[#475467] hover:bg-gray-50 font-medium whitespace-nowrap transition" type="button">
+          Frontend
+        </button>
+<button class="px-4 py-1.5 rounded-full border border-[#E4E7EC] text-[#475467] hover:bg-gray-50 font-medium whitespace-nowrap transition" type="button">
+          Backend
+        </button>
+<button class="px-4 py-1.5 rounded-full border border-[#E4E7EC] text-[#475467] hover:bg-gray-50 font-medium whitespace-nowrap transition" type="button">
+          AI &amp; Data
+        </button>
+<button class="px-4 py-1.5 rounded-full border border-[#E4E7EC] text-[#475467] hover:bg-gray-50 font-medium whitespace-nowrap transition" type="button">
+          DevOps &amp; Cloud
+        </button>
+<button class="px-4 py-1.5 rounded-full border border-[#E4E7EC] text-[#475467] hover:bg-gray-50 font-medium whitespace-nowrap transition" type="button">
+          CS &amp; 알고리즘
+        </button>
+<button class="px-4 py-1.5 rounded-full border border-[#E4E7EC] text-[#475467] hover:bg-gray-50 font-medium whitespace-nowrap transition" type="button">
+          모바일
+        </button>
+</div>
+<!-- Controls & Count Info Bar -->
+<div class="flex items-center justify-between pb-5 border-b border-[#F2F4F7] mb-6">
+<!-- Count Info -->
+<div class="text-[13px] text-[#475467]">
+<span class="font-bold text-[#101828]">총 3,420개 퀴즈</span>
+<span class="text-[#98A2B3] mx-1.5">•</span>
+<span class="text-[#667085]">1/342 페이지</span>
+</div>
+<!-- Filter & Sorting Group -->
+<div class="flex items-center space-x-2.5">
+<!-- Difficulty Segment Button -->
+<div class="inline-flex rounded-lg border border-[#E4E7EC] bg-[#F9FAFB] p-0.5 text-[12.5px]">
+<button class="px-3 py-1 rounded-[6px] bg-white font-medium text-[#101828] shadow-xs" type="button">전체</button>
+<button class="px-3 py-1 rounded-[6px] text-[#667085] hover:text-[#101828] font-medium transition" type="button">초급</button>
+<button class="px-3 py-1 rounded-[6px] text-[#667085] hover:text-[#101828] font-medium transition" type="button">중급</button>
+<button class="px-3 py-1 rounded-[6px] text-[#667085] hover:text-[#101828] font-medium transition" type="button">고급</button>
+</div>
+<!-- Sort Dropdown -->
+<button class="inline-flex items-center justify-between px-3 py-1.5 text-[12.5px] font-medium text-[#344054] bg-white border border-[#E4E7EC] rounded-lg hover:bg-gray-50" type="button">
+<span>최신순</span>
+<svg class="w-3.5 h-3.5 ml-1.5 text-[#667085]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<!-- Per Page Dropdown -->
+<button class="inline-flex items-center justify-between px-3 py-1.5 text-[12.5px] font-medium text-[#344054] bg-white border border-[#E4E7EC] rounded-lg hover:bg-gray-50" type="button">
+<span>12개씩</span>
+<svg class="w-3.5 h-3.5 ml-1.5 text-[#667085]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- BEGIN: QuizCardGrid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+<!-- CARD 1 -->
+<div class="border border-[#EAECF0] rounded-xl p-5 hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between bg-white">
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center space-x-1.5">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#F2F4F7] text-[#344054]">Backend</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#FEF0C7] text-[#B54708]">중급</span>
+</div>
+<span class="text-[12px] font-medium text-[#98A2B3]">10문항</span>
+</div>
+<h3 class="text-[16px] font-bold text-[#101828] mb-1.5 leading-snug">Spring Boot 3.2 가상 스레드 핵심 개념</h3>
+<p class="text-[13px] text-[#667085] leading-relaxed line-clamp-2">Virtual Thread의 동작 원리와 캐리어 스레드, 피닝 이슈를 점검합니다.</p>
+</div>
+<div class="mt-5 pt-3 border-t border-[#F2F4F7]">
+<div class="flex justify-between items-center text-[12px] mb-1.5">
+<span class="text-[#667085]">평균 정답률</span>
+<span class="font-bold text-[#101828]">72%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-[#EAECF0] h-1.5 rounded-full overflow-hidden mb-4">
+<div class="bg-[#0E56D9] h-full rounded-full" style="width: 72%;"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[12px] text-[#667085]">1,248명 참여 · tech_guru</span>
+<button class="px-3.5 py-1.5 bg-[#0E56D9] hover:bg-blue-700 text-white font-medium text-[12.5px] rounded-lg transition" type="button">퀴즈 풀기</button>
+</div>
+</div>
+</div>
+<!-- CARD 2 -->
+<div class="border border-[#EAECF0] rounded-xl p-5 hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between bg-white">
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center space-x-1.5">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#F2F4F7] text-[#344054]">Frontend</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ECFDF3] text-[#027A48]">초급</span>
+</div>
+<span class="text-[12px] font-medium text-[#98A2B3]">8문항</span>
+</div>
+<h3 class="text-[16px] font-bold text-[#101828] mb-1.5 leading-snug">TypeScript 5.4 신규 기능 퀴즈</h3>
+<p class="text-[13px] text-[#667085] leading-relaxed line-clamp-2">NoInfer 유틸리티 타입과 Preserved Narrowing을 이해했는지 확인해요.</p>
+</div>
+<div class="mt-5 pt-3 border-t border-[#F2F4F7]">
+<div class="flex justify-between items-center text-[12px] mb-1.5">
+<span class="text-[#667085]">평균 정답률</span>
+<span class="font-bold text-[#101828]">81%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-[#EAECF0] h-1.5 rounded-full overflow-hidden mb-4">
+<div class="bg-[#0E56D9] h-full rounded-full" style="width: 81%;"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[12px] text-[#667085]">962명 참여 · frontend_ninja</span>
+<button class="px-3.5 py-1.5 bg-[#0E56D9] hover:bg-blue-700 text-white font-medium text-[12.5px] rounded-lg transition" type="button">퀴즈 풀기</button>
+</div>
+</div>
+</div>
+<!-- CARD 3 -->
+<div class="border border-[#EAECF0] rounded-xl p-5 hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between bg-white">
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center space-x-1.5">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#F2F4F7] text-[#344054]">Backend</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#FEE4E2] text-[#D92D20]">고급</span>
+</div>
+<span class="text-[12px] font-medium text-[#98A2B3]">12문항</span>
+</div>
+<h3 class="text-[16px] font-bold text-[#101828] mb-1.5 leading-snug">Kafka 이벤트 드리븐 아키텍처 설계</h3>
+<p class="text-[13px] text-[#667085] leading-relaxed line-clamp-2">파티션 전략, 컨슈머 그룹, 정확히 한 번 처리를 깊이 있게 다룹니다.</p>
+</div>
+<div class="mt-5 pt-3 border-t border-[#F2F4F7]">
+<div class="flex justify-between items-center text-[12px] mb-1.5">
+<span class="text-[#667085]">평균 정답률</span>
+<span class="font-bold text-[#101828]">54%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-[#EAECF0] h-1.5 rounded-full overflow-hidden mb-4">
+<div class="bg-[#0E56D9] h-full rounded-full" style="width: 54%;"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[12px] text-[#667085]">611명 참여 · system_architect</span>
+<button class="px-3.5 py-1.5 bg-[#0E56D9] hover:bg-blue-700 text-white font-medium text-[12.5px] rounded-lg transition" type="button">퀴즈 풀기</button>
+</div>
+</div>
+</div>
+<!-- CARD 4 -->
+<div class="border border-[#EAECF0] rounded-xl p-5 hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between bg-white">
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center space-x-1.5">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#F2F4F7] text-[#344054]">AI &amp; Data</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#FEF0C7] text-[#B54708]">중급</span>
+</div>
+<span class="text-[12px] font-medium text-[#98A2B3]">10문항</span>
+</div>
+<h3 class="text-[16px] font-bold text-[#101828] mb-1.5 leading-snug">LoRA 파인튜닝 파이프라인 이해도 체크</h3>
+<p class="text-[13px] text-[#667085] leading-relaxed line-clamp-2">PEFT와 QLoRA의 차이, 하이퍼파라미터 선택 기준을 묻습니다.</p>
+</div>
+<div class="mt-5 pt-3 border-t border-[#F2F4F7]">
+<div class="flex justify-between items-center text-[12px] mb-1.5">
+<span class="text-[#667085]">평균 정답률</span>
+<span class="font-bold text-[#101828]">66%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-[#EAECF0] h-1.5 rounded-full overflow-hidden mb-4">
+<div class="bg-[#0E56D9] h-full rounded-full" style="width: 66%;"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[12px] text-[#667085]">874명 참여 · ai_researcher</span>
+<button class="px-3.5 py-1.5 bg-[#0E56D9] hover:bg-blue-700 text-white font-medium text-[12.5px] rounded-lg transition" type="button">퀴즈 풀기</button>
+</div>
+</div>
+</div>
+<!-- CARD 5 -->
+<div class="border border-[#EAECF0] rounded-xl p-5 hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between bg-white">
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center space-x-1.5">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#F2F4F7] text-[#344054]">DevOps</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#FEE4E2] text-[#D92D20]">고급</span>
+</div>
+<span class="text-[12px] font-medium text-[#98A2B3]">15문항</span>
+</div>
+<h3 class="text-[16px] font-bold text-[#101828] mb-1.5 leading-snug">Kubernetes 멀티 클러스터 &amp; Istio</h3>
+<p class="text-[13px] text-[#667085] leading-relaxed line-clamp-2">서비스 메시 트래픽 정책과 멀티 클러스터 배포 전략 문제 모음.</p>
+</div>
+<div class="mt-5 pt-3 border-t border-[#F2F4F7]">
+<div class="flex justify-between items-center text-[12px] mb-1.5">
+<span class="text-[#667085]">평균 정답률</span>
+<span class="font-bold text-[#101828]">49%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-[#EAECF0] h-1.5 rounded-full overflow-hidden mb-4">
+<div class="bg-[#0E56D9] h-full rounded-full" style="width: 49%;"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[12px] text-[#667085]">433명 참여 · devops_master</span>
+<button class="px-3.5 py-1.5 bg-[#0E56D9] hover:bg-blue-700 text-white font-medium text-[12.5px] rounded-lg transition" type="button">퀴즈 풀기</button>
+</div>
+</div>
+</div>
+<!-- CARD 6 -->
+<div class="border border-[#EAECF0] rounded-xl p-5 hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between bg-white">
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center space-x-1.5">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#F2F4F7] text-[#344054]">Frontend</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#FEF0C7] text-[#B54708]">중급</span>
+</div>
+<span class="text-[12px] font-medium text-[#98A2B3]">10문항</span>
+</div>
+<h3 class="text-[16px] font-bold text-[#101828] mb-1.5 leading-snug">Core Web Vitals 최적화 실전 퀴즈</h3>
+<p class="text-[13px] text-[#667085] leading-relaxed line-clamp-2">INP, LCP, CLS 개선 기법을 실제 사례 기반으로 점검해요.</p>
+</div>
+<div class="mt-5 pt-3 border-t border-[#F2F4F7]">
+<div class="flex justify-between items-center text-[12px] mb-1.5">
+<span class="text-[#667085]">평균 정답률</span>
+<span class="font-bold text-[#101828]">77%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-[#EAECF0] h-1.5 rounded-full overflow-hidden mb-4">
+<div class="bg-[#0E56D9] h-full rounded-full" style="width: 77%;"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[12px] text-[#667085]">1,105명 참여 · web_perf</span>
+<button class="px-3.5 py-1.5 bg-[#0E56D9] hover:bg-blue-700 text-white font-medium text-[12.5px] rounded-lg transition" type="button">퀴즈 풀기</button>
+</div>
+</div>
+</div>
+</div>
+<!-- END: QuizCardGrid -->
+<!-- BEGIN: Pagination -->
+<nav aria-label="Pagination" class="flex items-center justify-center space-x-1 pt-3 pb-1">
+<!-- Previous Button -->
+<button class="w-8 h-8 rounded-lg border border-[#E4E7EC] flex items-center justify-center text-[#98A2B3] hover:bg-gray-50 text-sm" type="button">
+          ‹
+        </button>
+<!-- Page 1 (Active) -->
+<button class="w-8 h-8 rounded-lg bg-[#0E56D9] text-white flex items-center justify-center text-[13.5px] font-semibold" type="button">
+          1
+        </button>
+<!-- Page 2 -->
+<button class="w-8 h-8 rounded-lg border border-[#E4E7EC] text-[#344054] hover:bg-gray-50 flex items-center justify-center text-[13.5px] font-medium" type="button">
+          2
+        </button>
+<!-- Page 3 -->
+<button class="w-8 h-8 rounded-lg border border-[#E4E7EC] text-[#344054] hover:bg-gray-50 flex items-center justify-center text-[13.5px] font-medium" type="button">
+          3
+        </button>
+<!-- Page 4 -->
+<button class="w-8 h-8 rounded-lg border border-[#E4E7EC] text-[#344054] hover:bg-gray-50 flex items-center justify-center text-[13.5px] font-medium" type="button">
+          4
+        </button>
+<!-- Page 5 -->
+<button class="w-8 h-8 rounded-lg border border-[#E4E7EC] text-[#344054] hover:bg-gray-50 flex items-center justify-center text-[13.5px] font-medium" type="button">
+          5
+        </button>
+<!-- Next Button -->
+<button class="w-8 h-8 rounded-lg border border-[#E4E7EC] flex items-center justify-center text-[#475467] hover:bg-gray-50 text-sm" type="button">
+          ›
+        </button>
+</nav>
+<!-- END: Pagination -->
+</div>
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: MainFooter -->
+<footer class="bg-white border-t border-[#EAECF0] mt-16">
+<div class="max-w-[1280px] mx-auto px-6 py-9">
+<!-- Upper Section: Logo & Links -->
+<div class="flex items-center justify-between pb-8 border-b border-[#F2F4F7]">
+<!-- Brand Description -->
+<div class="space-y-1">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 bg-[#0E56D9] rounded-md flex items-center justify-center text-white font-bold text-xs tracking-tight">
+              M
+            </div>
+<span class="font-bold text-[17px] tracking-tight text-[#101828]">Montage</span>
+</div>
+<p class="text-[13px] text-[#667085] pt-0.5">
+            지식을 기록하고 AI 요약과 퀴즈로 학습하는 개발자 지식 플랫폼
+          </p>
+</div>
+<!-- Footer Links -->
+<nav class="flex items-center space-x-6 text-[13px] text-[#667085]">
+<a class="hover:text-[#101828] transition-colors" href="#">서비스 소개</a>
+<a class="hover:text-[#101828] transition-colors" href="#">이용약관</a>
+<a class="hover:text-[#101828] transition-colors" href="#">개인정보처리방침</a>
+<a class="hover:text-[#101828] transition-colors" href="#">API 명세</a>
+<a class="hover:text-[#101828] transition-colors" href="#">GitHub</a>
+</nav>
+</div>
+<!-- Lower Section: Copyright & Slogan -->
+<div class="flex items-center justify-between pt-6 text-[12px] text-[#98A2B3]">
+<p>© 2025 Montage Inc. All rights reserved.</p>
+<p>Built with Knowledge &amp; AI Intelligence</p>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+</body></html>

@@ -1,0 +1,72 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.label {
+  color: var(--color-foreground-neutral-primary);
+}
+
+.field {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--spacing-16);
+  border: 1px solid var(--color-line-neutral-primary);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-neutral-primary);
+  color: var(--color-foreground-neutral-primary);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.multiline {
+  height: auto;
+  min-height: 160px;
+  padding: var(--spacing-12) var(--spacing-16);
+  resize: vertical;
+}
+
+.field::placeholder {
+  color: var(--color-foreground-neutral-quaternary);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--color-line-brand-strong);
+  box-shadow: 0 0 0 3px var(--color-line-brand-focus);
+}
+
+/* 브라우저 자동완성이 덮는 배경색을 표면 토큰으로 되돌린다 */
+.field:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-foreground-neutral-primary);
+  caret-color: var(--color-foreground-neutral-primary);
+  box-shadow: inset 0 0 0 1000px var(--color-surface-neutral-primary);
+}
+
+.field:-webkit-autofill:focus {
+  box-shadow:
+    inset 0 0 0 1000px var(--color-surface-neutral-primary),
+    0 0 0 3px var(--color-line-brand-focus);
+}
+
+.field:disabled {
+  background: var(--color-surface-disable-primary);
+  color: var(--color-foreground-disable-primary);
+}
+
+.invalid {
+  border-color: var(--color-line-negative-strong);
+}
+
+.invalid:focus {
+  border-color: var(--color-line-negative-strong);
+  box-shadow: 0 0 0 3px var(--color-line-negative-focus);
+}
+
+.hint {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.error {
+  color: var(--color-foreground-negative-strong);
+}

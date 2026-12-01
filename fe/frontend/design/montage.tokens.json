@@ -1,0 +1,3853 @@
+{
+  "$meta": {
+    "name": "Montage design tokens",
+    "generatedFrom": {
+      "colors": "montage-web-main/packages/theme/src/theme/semantic/index.ts, montage-web-main/packages/theme/src/theme/atomic/*.ts",
+      "alphaFunction": "montage-web-main/packages/theme/src/utils/index.ts addHexOpacity",
+      "typography": "montage-web-main/packages/theme/src/theme/typography/index.ts (값), montage-web-main/packages/core/src/components/typography/style.ts (font-size, line-height, letter-spacing, font-weight 로 적용)",
+      "radius": "montage-web-main/packages/core/src/components/**/style.ts 에서 실제로 쓰인 값",
+      "usage": "docs/src/features/docs/components/foundations/colors/semantic/index.tsx, .../elevation/*/style-grid/index.tsx",
+      "spacing": "montage-web-main/packages/theme/src/theme/spacing/index.ts (값은 montage-web-main/packages/theme/src/theme/primitive/index.ts 에서 읽음)",
+      "fontFamily": "montage-web-main/packages/core/scripts/reset.mjs (body, textarea, input 규칙. html:lang(ja) 규칙은 넣지 않음)"
+    },
+    "notes": [
+      "값은 packages/theme 소스를 Node 로 직접 실행해 얻은 lightOriginTheme / darkOriginTheme 값이다.",
+      "반투명 색 = addHexOpacity(hex, a): hex 앞 7자(#RRGGBB) + Math.round(a × 255) 를 2자리 16진 대문자로 붙인 #RRGGBBAA. 각 반투명 토큰의 *Source.alpha 에 계산 근거를 적었다.",
+      "atomic.common.100 은 소스에 소문자 #ffffff 로 적혀 있어 그대로 두었다. 이를 기반으로 한 반투명 색은 #ffffff14 처럼 앞은 소문자, 알파는 대문자가 된다.",
+      "semantic 의 platform.ios.navigation 은 CSS 문자열(배경 + blur)이라 색 토큰에서 제외했다.",
+      "typography 는 light/dark 가 같다. fontSize, lineHeight 는 rem, letterSpacing 은 em 이다. docs 는 문서 표(variant-grid)의 px 표기로, 소스 값과 일치함을 확인했다.",
+      "radius 는 theme 패키지의 radius 토큰 정의가 아니라 컴포넌트 style.ts 에서 실제 쓰인 값을 모은 것이다. 같은 값이면 하나로 합쳤고, theme.radius 토큰과 값이 같으면 themeToken 에 적었다.",
+      "spacing 의 키 0.5 는 JSON 에서 정수 키보다 뒤에 올 수 있다. 값 순서가 필요하면 숫자로 정렬해서 쓴다."
+    ],
+    "radiusNotCollected": [
+      {
+        "where": "autocomplete/style.ts:17",
+        "value": "inherit"
+      },
+      {
+        "where": "avatar/style.ts:24",
+        "value": "inherit"
+      },
+      {
+        "where": "avatar/style.ts:36",
+        "value": "inherit"
+      },
+      {
+        "where": "avatar/style.ts:67",
+        "value": "inherit"
+      },
+      {
+        "where": "avatar/style.ts:119",
+        "value": "${"
+      },
+      {
+        "where": "avatar/style.ts:124",
+        "value": "${"
+      },
+      {
+        "where": "avatar/style.ts:133",
+        "value": "${"
+      },
+      {
+        "where": "checkbox/style.ts:56",
+        "value": "inherit"
+      },
+      {
+        "where": "icon-button/style.ts:111",
+        "value": "${nearestRadiusToken(theme, box * RADIUS_RATIO)}"
+      },
+      {
+        "where": "icon-button/style.ts:166",
+        "value": "${radius}"
+      },
+      {
+        "where": "icon-button/style.ts:327",
+        "value": "inherit"
+      },
+      {
+        "where": "icon-button/style.ts:445",
+        "value": "inherit"
+      },
+      {
+        "where": "list/style.ts:55",
+        "value": "inherit"
+      },
+      {
+        "where": "menu/style.ts:22",
+        "value": "inherit"
+      },
+      {
+        "where": "page-counter/style.ts:35",
+        "value": "inherit"
+      },
+      {
+        "where": "page-counter/style.ts:164",
+        "value": "inherit"
+      },
+      {
+        "where": "pagination-dots/style.ts:106",
+        "value": "inherit"
+      },
+      {
+        "where": "push-badge/style.ts:33",
+        "value": "inherit"
+      },
+      {
+        "where": "radio/style.ts:33",
+        "value": "inherit"
+      },
+      {
+        "where": "section-message/style.ts:29",
+        "value": "inherit"
+      },
+      {
+        "where": "section-message/style.ts:54",
+        "value": "inherit"
+      },
+      {
+        "where": "skeleton/style.ts:49",
+        "value": "inherit"
+      },
+      {
+        "where": "skeleton/style.ts:146",
+        "value": "${toCssValue(radius)}"
+      },
+      {
+        "where": "slider/style.ts:49",
+        "value": "inherit"
+      },
+      {
+        "where": "slider/style.ts:54",
+        "value": "inherit"
+      },
+      {
+        "where": "slider/style.ts:105",
+        "value": "inherit"
+      },
+      {
+        "where": "snackbar/style.ts:71",
+        "value": "inherit"
+      },
+      {
+        "where": "text-field/style.ts:293",
+        "value": "var(--text-field-button-radius)"
+      },
+      {
+        "where": "thumbnail/style.ts:40",
+        "value": "inherit"
+      },
+      {
+        "where": "thumbnail/style.ts:113",
+        "value": "inherit"
+      },
+      {
+        "where": "toast/style.ts:66",
+        "value": "inherit"
+      },
+      {
+        "where": "tooltip/style.ts:127",
+        "value": "inherit"
+      },
+      {
+        "where": "tooltip/style.ts:136",
+        "value": "inherit"
+      },
+      {
+        "where": "with-interaction/style.ts:17",
+        "value": "inherit"
+      }
+    ]
+  },
+  "color": {
+    "semantic": {
+      "static.white": {
+        "light": "#ffffff",
+        "dark": "#ffffff",
+        "usage": "테마와 상관없이 고정된 색. 테마가 바뀌어도 색을 유지해 대비를 줄 때",
+        "lightSource": {
+          "expr": "atomic.common[100]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:7"
+        },
+        "darkSource": {
+          "expr": "atomic.common[100]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:169"
+        }
+      },
+      "static.black": {
+        "light": "#000000",
+        "dark": "#000000",
+        "usage": "테마와 상관없이 고정된 색. 테마가 바뀌어도 색을 유지해 대비를 줄 때",
+        "lightSource": {
+          "expr": "atomic.common[0]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:8"
+        },
+        "darkSource": {
+          "expr": "atomic.common[0]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:170"
+        }
+      },
+      "foreground.neutral.primary": {
+        "light": "#171719",
+        "dark": "#F7F7F8",
+        "usage": "텍스트·아이콘 등 전경 요소의 기본 색 (정보 위계 1단계)",
+        "lightSource": {
+          "expr": "atomic.coolNeutral[10]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:12"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[99]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:174"
+        }
+      },
+      "foreground.neutral.strong": {
+        "light": "#000000",
+        "dark": "#ffffff",
+        "usage": "전경 요소 중 가장 높은 대비가 필요할 때",
+        "lightSource": {
+          "expr": "atomic.common[0]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:13"
+        },
+        "darkSource": {
+          "expr": "atomic.common[100]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:175"
+        }
+      },
+      "foreground.neutral.secondary": {
+        "light": "#2E2F33E0",
+        "dark": "#C2C4C8E0",
+        "usage": "텍스트·아이콘 등 전경 요소 (정보 위계 2단계)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[22], opacity[88])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:14",
+          "alpha": {
+            "base": "#2E2F33",
+            "baseToken": "atomic.coolNeutral.22",
+            "opacityToken": "opacity.88",
+            "opacity": 0.88,
+            "alphaHex": "E0"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[90], opacity[88])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:176",
+          "alpha": {
+            "base": "#C2C4C8",
+            "baseToken": "atomic.coolNeutral.90",
+            "opacityToken": "opacity.88",
+            "opacity": 0.88,
+            "alphaHex": "E0"
+          }
+        }
+      },
+      "foreground.neutral.tertiary": {
+        "light": "#37383C9C",
+        "dark": "#AEB0B69C",
+        "usage": "텍스트·아이콘 등 전경 요소 (정보 위계 3단계)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[25], opacity[61])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:15",
+          "alpha": {
+            "base": "#37383C",
+            "baseToken": "atomic.coolNeutral.25",
+            "opacityToken": "opacity.61",
+            "opacity": 0.61,
+            "alphaHex": "9C"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[80], opacity[61])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:177",
+          "alpha": {
+            "base": "#AEB0B6",
+            "baseToken": "atomic.coolNeutral.80",
+            "opacityToken": "opacity.61",
+            "opacity": 0.61,
+            "alphaHex": "9C"
+          }
+        }
+      },
+      "foreground.neutral.quaternary": {
+        "light": "#37383C47",
+        "dark": "#AEB0B647",
+        "usage": "텍스트·아이콘 등 전경 요소 (정보 위계 4단계)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[25], opacity[28])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:16",
+          "alpha": {
+            "base": "#37383C",
+            "baseToken": "atomic.coolNeutral.25",
+            "opacityToken": "opacity.28",
+            "opacity": 0.28,
+            "alphaHex": "47"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[80], opacity[28])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:178",
+          "alpha": {
+            "base": "#AEB0B6",
+            "baseToken": "atomic.coolNeutral.80",
+            "opacityToken": "opacity.28",
+            "opacity": 0.28,
+            "alphaHex": "47"
+          }
+        }
+      },
+      "foreground.neutral.inverse": {
+        "light": "#F7F7F8",
+        "dark": "#171719",
+        "usage": "반전된 배경 위의 전경 요소",
+        "lightSource": {
+          "expr": "atomic.coolNeutral[99]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:17"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[10]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:179"
+        }
+      },
+      "foreground.brand.primary": {
+        "light": "#1E3A8A",
+        "dark": "#7F9BE8",
+        "usage": "브랜드 컬러를 텍스트·아이콘 등 전경 요소에 쓸 때",
+        "lightSource": {
+          "expr": "프로젝트 지정 (메인 컬러 #1E3A8A, 2026-12-01)",
+          "previous": {
+            "expr": "atomic.blue[50]",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:20"
+          }
+        },
+        "darkSource": {
+          "expr": "프로젝트 지정 (다크 브랜드 남색 계열, 2026-12-01)",
+          "previous": {
+            "expr": "atomic.blue[60]",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:182"
+          }
+        }
+      },
+      "foreground.brand.inverse": {
+        "light": "#3385FF",
+        "dark": "#0066FF",
+        "usage": "반전된 배경 위에서 브랜드 컬러 전경 요소를 표현할 때",
+        "lightSource": {
+          "expr": "atomic.blue[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:21"
+        },
+        "darkSource": {
+          "expr": "atomic.blue[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:183"
+        }
+      },
+      "foreground.positive.primary": {
+        "light": "#00BF40",
+        "dark": "#1ED45A",
+        "usage": "긍정적인 상태를 전경 요소로 표현할 때",
+        "lightSource": {
+          "expr": "atomic.green[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:24"
+        },
+        "darkSource": {
+          "expr": "atomic.green[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:186"
+        }
+      },
+      "foreground.cautionary.primary": {
+        "light": "#FF9200",
+        "dark": "#FFA938",
+        "usage": "주의가 필요한 상태를 전경 요소로 표현할 때",
+        "lightSource": {
+          "expr": "atomic.orange[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:27"
+        },
+        "darkSource": {
+          "expr": "atomic.orange[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:189"
+        }
+      },
+      "foreground.negative.primary": {
+        "light": "#FF4242",
+        "dark": "#FF6363",
+        "usage": "부정적인 상태나 오류를 전경 요소로 표현할 때",
+        "lightSource": {
+          "expr": "atomic.red[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:30"
+        },
+        "darkSource": {
+          "expr": "atomic.red[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:192"
+        }
+      },
+      "foreground.negative.strong": {
+        "light": "#E52222",
+        "dark": "#FF6363",
+        "usage": "부정적인 상태나 오류 전경 요소에 더 강한 대비가 필요할 때",
+        "lightSource": {
+          "expr": "atomic.red[40]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:31"
+        },
+        "darkSource": {
+          "expr": "atomic.red[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:193"
+        }
+      },
+      "foreground.disable.primary": {
+        "light": "#37383C29",
+        "dark": "#989BA229",
+        "usage": "상호작용이 불가능한 비활성 상태의 전경 요소",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[25], opacity[16])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:34",
+          "alpha": {
+            "base": "#37383C",
+            "baseToken": "atomic.coolNeutral.25",
+            "opacityToken": "opacity.16",
+            "opacity": 0.16,
+            "alphaHex": "29"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[70], opacity[16])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:196",
+          "alpha": {
+            "base": "#989BA2",
+            "baseToken": "atomic.coolNeutral.70",
+            "opacityToken": "opacity.16",
+            "opacity": 0.16,
+            "alphaHex": "29"
+          }
+        }
+      },
+      "foreground.inactive.primary": {
+        "light": "#989BA2",
+        "dark": "#5A5C63",
+        "usage": "상호작용 요소에서 선택되지 않았거나 활성화되지 않은 상태",
+        "lightSource": {
+          "expr": "atomic.coolNeutral[70]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:37"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[40]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:199"
+        }
+      },
+      "foreground.accent.lime": {
+        "light": "#429E00",
+        "dark": "#58CF04",
+        "usage": "시각적 대비를 위해 앞쪽(전경) 요소에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "atomic.lime[37]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:40"
+        },
+        "darkSource": {
+          "expr": "atomic.lime[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:202"
+        }
+      },
+      "foreground.accent.cyan": {
+        "light": "#0098B2",
+        "dark": "#00BDDE",
+        "usage": "시각적 대비를 위해 앞쪽(전경) 요소에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "atomic.cyan[40]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:41"
+        },
+        "darkSource": {
+          "expr": "atomic.cyan[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:203"
+        }
+      },
+      "foreground.accent.lightBlue": {
+        "light": "#008DCF",
+        "dark": "#00AEFF",
+        "usage": "시각적 대비를 위해 앞쪽(전경) 요소에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "atomic.lightBlue[40]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:42"
+        },
+        "darkSource": {
+          "expr": "atomic.lightBlue[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:204"
+        }
+      },
+      "foreground.accent.violet": {
+        "light": "#5B37ED",
+        "dark": "#9E86FC",
+        "usage": "시각적 대비를 위해 앞쪽(전경) 요소에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "atomic.violet[45]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:43"
+        },
+        "darkSource": {
+          "expr": "atomic.violet[70]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:205"
+        }
+      },
+      "foreground.accent.purple": {
+        "light": "#AD36E3",
+        "dark": "#D478FF",
+        "usage": "시각적 대비를 위해 앞쪽(전경) 요소에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "atomic.purple[40]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:44"
+        },
+        "darkSource": {
+          "expr": "atomic.purple[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:206"
+        }
+      },
+      "foreground.accent.pink": {
+        "light": "#E846CD",
+        "dark": "#FA73E3",
+        "usage": "시각적 대비를 위해 앞쪽(전경) 요소에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "atomic.pink[46]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:45"
+        },
+        "darkSource": {
+          "expr": "atomic.pink[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:207"
+        }
+      },
+      "background.neutral.primary": {
+        "light": "#ffffff",
+        "dark": "#1B1C1E",
+        "usage": "일반적인 화면의 배경",
+        "lightSource": {
+          "expr": "atomic.common[100]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:50"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[15]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:212"
+        }
+      },
+      "background.neutral.secondary": {
+        "light": "#F7F7F8",
+        "dark": "#0F0F10",
+        "usage": "카드 UI처럼 요소와 배경의 구분을 분명히 둬야 할 때 대비용 배경",
+        "lightSource": {
+          "expr": "atomic.coolNeutral[99]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:51"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[5]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:213"
+        }
+      },
+      "surface.neutral.primary": {
+        "light": "#ffffff",
+        "dark": "#1B1C1E",
+        "usage": "패널처럼 요소에 표면 색이 필요할 때",
+        "lightSource": {
+          "expr": "atomic.common[100]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:56"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[15]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:218"
+        }
+      },
+      "surface.neutral.secondary": {
+        "light": "#70737C14",
+        "dark": "#70737C38",
+        "usage": "투명도가 포함된 표면. 배경과의 구분 정도를 조절할 때",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:57",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], opacity[22])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:219",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": "opacity.22",
+            "opacity": 0.22,
+            "alphaHex": "38"
+          }
+        }
+      },
+      "surface.neutral.tertiary": {
+        "light": "#70737C0D",
+        "dark": "#70737C1F",
+        "usage": "투명도가 포함된 표면. 배경과의 구분 정도를 조절할 때",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], opacity[5])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:58",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": "opacity.5",
+            "opacity": 0.05,
+            "alphaHex": "0D"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], opacity[12])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:220",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": "opacity.12",
+            "opacity": 0.12,
+            "alphaHex": "1F"
+          }
+        }
+      },
+      "surface.neutral.strong": {
+        "light": "#70737C29",
+        "dark": "#70737C47",
+        "usage": "투명도가 포함된 표면. 배경과의 구분 정도를 조절할 때",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], opacity[16])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:59",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": "opacity.16",
+            "opacity": 0.16,
+            "alphaHex": "29"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], opacity[28])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:221",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": "opacity.28",
+            "opacity": 0.28,
+            "alphaHex": "47"
+          }
+        }
+      },
+      "surface.neutral.inverse": {
+        "light": "#1B1C1E",
+        "dark": "#ffffff",
+        "usage": "반전된 표면",
+        "lightSource": {
+          "expr": "atomic.coolNeutral[15]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:60"
+        },
+        "darkSource": {
+          "expr": "atomic.common[100]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:222"
+        }
+      },
+      "surface.elevated.primary": {
+        "light": "#ffffff",
+        "dark": "#212225",
+        "usage": "모달처럼 층위가 있는 화면의 표면 (다크 모드에서 Background - Neutral과 색이 다름)",
+        "lightSource": {
+          "expr": "atomic.common[100]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:63"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[17]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:225"
+        }
+      },
+      "surface.elevated.secondary": {
+        "light": "#F7F7F8",
+        "dark": "#141415",
+        "usage": "모달처럼 층위가 있는 화면의 표면 (다크 모드에서 Background - Neutral과 색이 다름)",
+        "lightSource": {
+          "expr": "atomic.coolNeutral[99]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:64"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[7]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:226"
+        }
+      },
+      "surface.brand.primary": {
+        "light": "#1E3A8A",
+        "dark": "#4A6BC4",
+        "usage": "화면에서 가장 중요한 요소의 브랜드 표면 (Primary·Strong·Heavy 중 상황에 맞게 선택)",
+        "lightSource": {
+          "expr": "프로젝트 지정 (메인 컬러 #1E3A8A, 2026-12-01)",
+          "previous": {
+            "expr": "atomic.blue[50]",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:67"
+          }
+        },
+        "darkSource": {
+          "expr": "프로젝트 지정 (다크 브랜드 남색 계열, 2026-12-01)",
+          "previous": {
+            "expr": "atomic.blue[60]",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:229"
+          }
+        }
+      },
+      "surface.brand.strong": {
+        "light": "#1A3378",
+        "dark": "#4263B6",
+        "usage": "화면에서 가장 중요한 요소의 브랜드 표면 (Primary·Strong·Heavy 중 상황에 맞게 선택)",
+        "lightSource": {
+          "expr": "프로젝트 지정 (메인 컬러 #1E3A8A, 2026-12-01)",
+          "previous": {
+            "expr": "atomic.blue[45]",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:68"
+          }
+        },
+        "darkSource": {
+          "expr": "프로젝트 지정 (다크 브랜드 남색 계열, 2026-12-01)",
+          "previous": {
+            "expr": "atomic.blue[55]",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:230"
+          }
+        }
+      },
+      "surface.brand.heavy": {
+        "light": "#172E6D",
+        "dark": "#3B5BA9",
+        "usage": "화면에서 가장 중요한 요소의 브랜드 표면 (Primary·Strong·Heavy 중 상황에 맞게 선택)",
+        "lightSource": {
+          "expr": "프로젝트 지정 (메인 컬러 #1E3A8A, 2026-12-01)",
+          "previous": {
+            "expr": "atomic.blue[40]",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:69"
+          }
+        },
+        "darkSource": {
+          "expr": "프로젝트 지정 (다크 브랜드 남색 계열, 2026-12-01)",
+          "previous": {
+            "expr": "atomic.blue[50]",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:231"
+          }
+        }
+      },
+      "surface.brand.subtle": {
+        "light": "#1E3A8A0D",
+        "dark": "#7F9BE80D",
+        "usage": "옅은 브랜드 배경이 필요할 때",
+        "lightSource": {
+          "expr": "프로젝트 지정 (메인 컬러 #1E3A8A, 2026-12-01)",
+          "previous": {
+            "expr": "addHexOpacity(atomic.blue[50], opacity[5])",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:70",
+            "alpha": {
+              "base": "#0066FF",
+              "baseToken": "atomic.blue.50",
+              "opacityToken": "opacity.5",
+              "opacity": 0.05,
+              "alphaHex": "0D"
+            }
+          }
+        },
+        "darkSource": {
+          "expr": "프로젝트 지정 (다크 브랜드 남색 계열, 2026-12-01)",
+          "previous": {
+            "expr": "addHexOpacity(atomic.blue[60], opacity[5])",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:232",
+            "alpha": {
+              "base": "#3385FF",
+              "baseToken": "atomic.blue.60",
+              "opacityToken": "opacity.5",
+              "opacity": 0.05,
+              "alphaHex": "0D"
+            }
+          }
+        }
+      },
+      "surface.positive.primary": {
+        "light": "#00BF4014",
+        "dark": "#1ED45A14",
+        "usage": "긍정적인 상태를 배경으로 표현할 때",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.green[50], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:73",
+          "alpha": {
+            "base": "#00BF40",
+            "baseToken": "atomic.green.50",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.green[60], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:235",
+          "alpha": {
+            "base": "#1ED45A",
+            "baseToken": "atomic.green.60",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        }
+      },
+      "surface.cautionary.primary": {
+        "light": "#FF920014",
+        "dark": "#FFA93814",
+        "usage": "주의가 필요한 상태를 배경으로 표현할 때",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.orange[50], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:76",
+          "alpha": {
+            "base": "#FF9200",
+            "baseToken": "atomic.orange.50",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.orange[60], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:238",
+          "alpha": {
+            "base": "#FFA938",
+            "baseToken": "atomic.orange.60",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        }
+      },
+      "surface.negative.primary": {
+        "light": "#FF424214",
+        "dark": "#FF636314",
+        "usage": "부정적인 상태나 오류를 배경으로 표현할 때",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.red[50], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:79",
+          "alpha": {
+            "base": "#FF4242",
+            "baseToken": "atomic.red.50",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.red[60], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:241",
+          "alpha": {
+            "base": "#FF6363",
+            "baseToken": "atomic.red.60",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        }
+      },
+      "surface.negative.strong": {
+        "light": "#FF42421F",
+        "dark": "#FF636338",
+        "usage": "부정적인 상태나 오류 배경에 더 강한 강조가 필요할 때",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.red[50], opacity[12])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:80",
+          "alpha": {
+            "base": "#FF4242",
+            "baseToken": "atomic.red.50",
+            "opacityToken": "opacity.12",
+            "opacity": 0.12,
+            "alphaHex": "1F"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.red[60], opacity[22])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:242",
+          "alpha": {
+            "base": "#FF6363",
+            "baseToken": "atomic.red.60",
+            "opacityToken": "opacity.22",
+            "opacity": 0.22,
+            "alphaHex": "38"
+          }
+        }
+      },
+      "surface.disable.primary": {
+        "light": "#F4F4F5",
+        "dark": "#2E2F33",
+        "usage": "상호작용이 불가능한 비활성 상태의 표면",
+        "lightSource": {
+          "expr": "atomic.coolNeutral[98]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:83"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[22]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:245"
+        }
+      },
+      "surface.accent.lime": {
+        "light": "#58CF0414",
+        "dark": "#6BE01614",
+        "usage": "시각적 대비를 위해 배경 같은 뒤쪽 요소에 쓰는 강조 색 (투명도 포함)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.lime[50], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:86",
+          "alpha": {
+            "base": "#58CF04",
+            "baseToken": "atomic.lime.50",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.lime[60], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:248",
+          "alpha": {
+            "base": "#6BE016",
+            "baseToken": "atomic.lime.60",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        }
+      },
+      "surface.accent.limeOpaque": {
+        "light": "#58CF04",
+        "dark": "#6BE016",
+        "usage": "뒤쪽 요소 강조 색의 불투명 버전. 표면이 겹칠 때",
+        "lightSource": {
+          "expr": "atomic.lime[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:87"
+        },
+        "darkSource": {
+          "expr": "atomic.lime[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:249"
+        }
+      },
+      "surface.accent.cyan": {
+        "light": "#00BDDE14",
+        "dark": "#28D0ED14",
+        "usage": "시각적 대비를 위해 배경 같은 뒤쪽 요소에 쓰는 강조 색 (투명도 포함)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.cyan[50], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:88",
+          "alpha": {
+            "base": "#00BDDE",
+            "baseToken": "atomic.cyan.50",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.cyan[60], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:250",
+          "alpha": {
+            "base": "#28D0ED",
+            "baseToken": "atomic.cyan.60",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        }
+      },
+      "surface.accent.cyanOpaque": {
+        "light": "#00BDDE",
+        "dark": "#28D0ED",
+        "usage": "뒤쪽 요소 강조 색의 불투명 버전. 표면이 겹칠 때",
+        "lightSource": {
+          "expr": "atomic.cyan[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:89"
+        },
+        "darkSource": {
+          "expr": "atomic.cyan[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:251"
+        }
+      },
+      "surface.accent.lightBlue": {
+        "light": "#00AEFF14",
+        "dark": "#3DC2FF14",
+        "usage": "시각적 대비를 위해 배경 같은 뒤쪽 요소에 쓰는 강조 색 (투명도 포함)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.lightBlue[50], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:90",
+          "alpha": {
+            "base": "#00AEFF",
+            "baseToken": "atomic.lightBlue.50",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.lightBlue[60], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:252",
+          "alpha": {
+            "base": "#3DC2FF",
+            "baseToken": "atomic.lightBlue.60",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        }
+      },
+      "surface.accent.lightBlueOpaque": {
+        "light": "#00AEFF",
+        "dark": "#3DC2FF",
+        "usage": "뒤쪽 요소 강조 색의 불투명 버전. 표면이 겹칠 때",
+        "lightSource": {
+          "expr": "atomic.lightBlue[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:91"
+        },
+        "darkSource": {
+          "expr": "atomic.lightBlue[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:253"
+        }
+      },
+      "surface.accent.violet": {
+        "light": "#6541F214",
+        "dark": "#7D5EF714",
+        "usage": "시각적 대비를 위해 배경 같은 뒤쪽 요소에 쓰는 강조 색 (투명도 포함)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.violet[50], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:92",
+          "alpha": {
+            "base": "#6541F2",
+            "baseToken": "atomic.violet.50",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.violet[60], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:254",
+          "alpha": {
+            "base": "#7D5EF7",
+            "baseToken": "atomic.violet.60",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        }
+      },
+      "surface.accent.violetOpaque": {
+        "light": "#6541F2",
+        "dark": "#7D5EF7",
+        "usage": "뒤쪽 요소 강조 색의 불투명 버전. 표면이 겹칠 때",
+        "lightSource": {
+          "expr": "atomic.violet[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:93"
+        },
+        "darkSource": {
+          "expr": "atomic.violet[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:255"
+        }
+      },
+      "surface.accent.purple": {
+        "light": "#CB59FF14",
+        "dark": "#D478FF14",
+        "usage": "시각적 대비를 위해 배경 같은 뒤쪽 요소에 쓰는 강조 색 (투명도 포함)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.purple[50], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:94",
+          "alpha": {
+            "base": "#CB59FF",
+            "baseToken": "atomic.purple.50",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.purple[60], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:256",
+          "alpha": {
+            "base": "#D478FF",
+            "baseToken": "atomic.purple.60",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        }
+      },
+      "surface.accent.purpleOpaque": {
+        "light": "#CB59FF",
+        "dark": "#D478FF",
+        "usage": "뒤쪽 요소 강조 색의 불투명 버전. 표면이 겹칠 때",
+        "lightSource": {
+          "expr": "atomic.purple[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:95"
+        },
+        "darkSource": {
+          "expr": "atomic.purple[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:257"
+        }
+      },
+      "surface.accent.pink": {
+        "light": "#F553DA14",
+        "dark": "#FA73E314",
+        "usage": "시각적 대비를 위해 배경 같은 뒤쪽 요소에 쓰는 강조 색 (투명도 포함)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.pink[50], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:96",
+          "alpha": {
+            "base": "#F553DA",
+            "baseToken": "atomic.pink.50",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.pink[60], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:258",
+          "alpha": {
+            "base": "#FA73E3",
+            "baseToken": "atomic.pink.60",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        }
+      },
+      "surface.accent.pinkOpaque": {
+        "light": "#F553DA",
+        "dark": "#FA73E3",
+        "usage": "뒤쪽 요소 강조 색의 불투명 버전. 표면이 겹칠 때",
+        "lightSource": {
+          "expr": "atomic.pink[50]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:97"
+        },
+        "darkSource": {
+          "expr": "atomic.pink[60]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:259"
+        }
+      },
+      "line.neutral.primary": {
+        "light": "#70737C38",
+        "dark": "#70737C52",
+        "usage": "Divider, Border 등 요소 간 구분선 (투명도 포함)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], opacity[22])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:102",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": "opacity.22",
+            "opacity": 0.22,
+            "alphaHex": "38"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], 0.32)",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:264",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": null,
+            "opacity": 0.32,
+            "alphaHex": "52"
+          }
+        }
+      },
+      "line.neutral.primaryOpaque": {
+        "light": "#E1E2E4",
+        "dark": "#37383C",
+        "usage": "구분선이 겹칠 때 중첩을 막는 불투명 버전",
+        "lightSource": {
+          "expr": "atomic.coolNeutral[96]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:103"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[25]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:265"
+        }
+      },
+      "line.neutral.secondary": {
+        "light": "#70737C29",
+        "dark": "#70737C47",
+        "usage": "Divider, Border 등 요소 간 구분선 (투명도 포함)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], opacity[16])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:104",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": "opacity.16",
+            "opacity": 0.16,
+            "alphaHex": "29"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], opacity[28])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:266",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": "opacity.28",
+            "opacity": 0.28,
+            "alphaHex": "47"
+          }
+        }
+      },
+      "line.neutral.secondaryOpaque": {
+        "light": "#EAEBEC",
+        "dark": "#333438",
+        "usage": "구분선이 겹칠 때 중첩을 막는 불투명 버전",
+        "lightSource": {
+          "expr": "atomic.coolNeutral[97]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:105"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[23]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:267"
+        }
+      },
+      "line.neutral.tertiary": {
+        "light": "#70737C14",
+        "dark": "#70737C38",
+        "usage": "Divider, Border 등 요소 간 구분선 (투명도 포함)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:106",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[50], opacity[22])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:268",
+          "alpha": {
+            "base": "#70737C",
+            "baseToken": "atomic.coolNeutral.50",
+            "opacityToken": "opacity.22",
+            "opacity": 0.22,
+            "alphaHex": "38"
+          }
+        }
+      },
+      "line.neutral.tertiaryOpaque": {
+        "light": "#F4F4F5",
+        "dark": "#2E2F33",
+        "usage": "구분선이 겹칠 때 중첩을 막는 불투명 버전",
+        "lightSource": {
+          "expr": "atomic.coolNeutral[98]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:107"
+        },
+        "darkSource": {
+          "expr": "atomic.coolNeutral[22]",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:269"
+        }
+      },
+      "line.brand.primary": {
+        "light": "#1E3A8A47",
+        "dark": "#7F9BE847",
+        "usage": "브랜드 컬러가 필요한 Border",
+        "lightSource": {
+          "expr": "프로젝트 지정 (메인 컬러 #1E3A8A, 2026-12-01)",
+          "previous": {
+            "expr": "addHexOpacity(atomic.blue[50], opacity[28])",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:110",
+            "alpha": {
+              "base": "#0066FF",
+              "baseToken": "atomic.blue.50",
+              "opacityToken": "opacity.28",
+              "opacity": 0.28,
+              "alphaHex": "47"
+            }
+          }
+        },
+        "darkSource": {
+          "expr": "프로젝트 지정 (다크 브랜드 남색 계열, 2026-12-01)",
+          "previous": {
+            "expr": "addHexOpacity(atomic.blue[60], opacity[28])",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:272",
+            "alpha": {
+              "base": "#3385FF",
+              "baseToken": "atomic.blue.60",
+              "opacityToken": "opacity.28",
+              "opacity": 0.28,
+              "alphaHex": "47"
+            }
+          }
+        }
+      },
+      "line.brand.strong": {
+        "light": "#1E3A8A6E",
+        "dark": "#7F9BE86E",
+        "usage": "브랜드 컬러가 필요한 Border",
+        "lightSource": {
+          "expr": "프로젝트 지정 (메인 컬러 #1E3A8A, 2026-12-01)",
+          "previous": {
+            "expr": "addHexOpacity(atomic.blue[50], opacity[43])",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:111",
+            "alpha": {
+              "base": "#0066FF",
+              "baseToken": "atomic.blue.50",
+              "opacityToken": "opacity.43",
+              "opacity": 0.43,
+              "alphaHex": "6E"
+            }
+          }
+        },
+        "darkSource": {
+          "expr": "프로젝트 지정 (다크 브랜드 남색 계열, 2026-12-01)",
+          "previous": {
+            "expr": "addHexOpacity(atomic.blue[60], opacity[43])",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:273",
+            "alpha": {
+              "base": "#3385FF",
+              "baseToken": "atomic.blue.60",
+              "opacityToken": "opacity.43",
+              "opacity": 0.43,
+              "alphaHex": "6E"
+            }
+          }
+        }
+      },
+      "line.brand.focus": {
+        "light": "#1E3A8A1F",
+        "dark": "#7F9BE81F",
+        "usage": "상호작용 요소의 포커스 상태",
+        "lightSource": {
+          "expr": "프로젝트 지정 (메인 컬러 #1E3A8A, 2026-12-01)",
+          "previous": {
+            "expr": "addHexOpacity(atomic.blue[50], opacity[12])",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:112",
+            "alpha": {
+              "base": "#0066FF",
+              "baseToken": "atomic.blue.50",
+              "opacityToken": "opacity.12",
+              "opacity": 0.12,
+              "alphaHex": "1F"
+            }
+          }
+        },
+        "darkSource": {
+          "expr": "프로젝트 지정 (다크 브랜드 남색 계열, 2026-12-01)",
+          "previous": {
+            "expr": "addHexOpacity(atomic.blue[60], opacity[12])",
+            "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:274",
+            "alpha": {
+              "base": "#3385FF",
+              "baseToken": "atomic.blue.60",
+              "opacityToken": "opacity.12",
+              "opacity": 0.12,
+              "alphaHex": "1F"
+            }
+          }
+        }
+      },
+      "line.cautionary.primary": {
+        "light": "#FF92006E",
+        "dark": "#FFA9386E",
+        "usage": "주의가 필요한 상태를 Border로 표현할 때",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.orange[50], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:115",
+          "alpha": {
+            "base": "#FF9200",
+            "baseToken": "atomic.orange.50",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.orange[60], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:280",
+          "alpha": {
+            "base": "#FFA938",
+            "baseToken": "atomic.orange.60",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        }
+      },
+      "line.positive.primary": {
+        "light": "#00BF406E",
+        "dark": "#1ED45A6E",
+        "usage": "긍정적인 상태를 Border로 표현할 때",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.green[50], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:118",
+          "alpha": {
+            "base": "#00BF40",
+            "baseToken": "atomic.green.50",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.green[60], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:277",
+          "alpha": {
+            "base": "#1ED45A",
+            "baseToken": "atomic.green.60",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        }
+      },
+      "line.negative.primary": {
+        "light": "#FF42426E",
+        "dark": "#FF63636E",
+        "usage": "부정적인 상태나 오류를 Border로 표현할 때",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.red[50], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:121",
+          "alpha": {
+            "base": "#FF4242",
+            "baseToken": "atomic.red.50",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.red[60], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:283",
+          "alpha": {
+            "base": "#FF6363",
+            "baseToken": "atomic.red.60",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        }
+      },
+      "line.negative.strong": {
+        "light": "#FF424285",
+        "dark": "#FF636385",
+        "usage": "부정적인 상태나 오류를 Border로 표현할 때",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.red[50], opacity[52])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:122",
+          "alpha": {
+            "base": "#FF4242",
+            "baseToken": "atomic.red.50",
+            "opacityToken": "opacity.52",
+            "opacity": 0.52,
+            "alphaHex": "85"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.red[60], opacity[52])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:284",
+          "alpha": {
+            "base": "#FF6363",
+            "baseToken": "atomic.red.60",
+            "opacityToken": "opacity.52",
+            "opacity": 0.52,
+            "alphaHex": "85"
+          }
+        }
+      },
+      "line.negative.focus": {
+        "light": "#FF42421F",
+        "dark": "#FF63631F",
+        "usage": "오류 상태의 포커스",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.red[50], opacity[12])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:123",
+          "alpha": {
+            "base": "#FF4242",
+            "baseToken": "atomic.red.50",
+            "opacityToken": "opacity.12",
+            "opacity": 0.12,
+            "alphaHex": "1F"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.red[60], opacity[12])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:285",
+          "alpha": {
+            "base": "#FF6363",
+            "baseToken": "atomic.red.60",
+            "opacityToken": "opacity.12",
+            "opacity": 0.12,
+            "alphaHex": "1F"
+          }
+        }
+      },
+      "line.accent.lime": {
+        "light": "#429E006E",
+        "dark": "#58CF046E",
+        "usage": "시각적 대비를 위해 Border에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.lime[37], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:126",
+          "alpha": {
+            "base": "#429E00",
+            "baseToken": "atomic.lime.37",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.lime[50], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:288",
+          "alpha": {
+            "base": "#58CF04",
+            "baseToken": "atomic.lime.50",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        }
+      },
+      "line.accent.cyan": {
+        "light": "#0098B26E",
+        "dark": "#00BDDE6E",
+        "usage": "시각적 대비를 위해 Border에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.cyan[40], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:127",
+          "alpha": {
+            "base": "#0098B2",
+            "baseToken": "atomic.cyan.40",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.cyan[50], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:289",
+          "alpha": {
+            "base": "#00BDDE",
+            "baseToken": "atomic.cyan.50",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        }
+      },
+      "line.accent.lightBlue": {
+        "light": "#008DCF6E",
+        "dark": "#00AEFF6E",
+        "usage": "시각적 대비를 위해 Border에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.lightBlue[40], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:128",
+          "alpha": {
+            "base": "#008DCF",
+            "baseToken": "atomic.lightBlue.40",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.lightBlue[50], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:290",
+          "alpha": {
+            "base": "#00AEFF",
+            "baseToken": "atomic.lightBlue.50",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        }
+      },
+      "line.accent.violet": {
+        "light": "#5B37ED6E",
+        "dark": "#9E86FC6E",
+        "usage": "시각적 대비를 위해 Border에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.violet[45], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:129",
+          "alpha": {
+            "base": "#5B37ED",
+            "baseToken": "atomic.violet.45",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.violet[70], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:291",
+          "alpha": {
+            "base": "#9E86FC",
+            "baseToken": "atomic.violet.70",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        }
+      },
+      "line.accent.purple": {
+        "light": "#AD36E36E",
+        "dark": "#D478FF6E",
+        "usage": "시각적 대비를 위해 Border에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.purple[40], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:130",
+          "alpha": {
+            "base": "#AD36E3",
+            "baseToken": "atomic.purple.40",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.purple[60], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:292",
+          "alpha": {
+            "base": "#D478FF",
+            "baseToken": "atomic.purple.60",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        }
+      },
+      "line.accent.pink": {
+        "light": "#E846CD6E",
+        "dark": "#FA73E36E",
+        "usage": "시각적 대비를 위해 Border에 쓰는 강조 색",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.pink[46], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:131",
+          "alpha": {
+            "base": "#E846CD",
+            "baseToken": "atomic.pink.46",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.pink[60], opacity[43])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:293",
+          "alpha": {
+            "base": "#FA73E3",
+            "baseToken": "atomic.pink.60",
+            "opacityToken": "opacity.43",
+            "opacity": 0.43,
+            "alphaHex": "6E"
+          }
+        }
+      },
+      "effect.dimmer.primary": {
+        "light": "#17171985",
+        "dark": "#171719BD",
+        "usage": "모달처럼 층위가 생길 때 배경을 어둡게 덮는 색",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[10], opacity[52])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:136",
+          "alpha": {
+            "base": "#171719",
+            "baseToken": "atomic.coolNeutral.10",
+            "opacityToken": "opacity.52",
+            "opacity": 0.52,
+            "alphaHex": "85"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[10], opacity[74])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:298",
+          "alpha": {
+            "base": "#171719",
+            "baseToken": "atomic.coolNeutral.10",
+            "opacityToken": "opacity.74",
+            "opacity": 0.74,
+            "alphaHex": "BD"
+          }
+        }
+      },
+      "effect.transparent.primary": {
+        "light": "#ffffff14",
+        "dark": "#2122259C",
+        "usage": "Chrome 효과를 줄 때 쓰는 투명도 포함 배경",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.common[100], opacity[8])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:139",
+          "alpha": {
+            "base": "#ffffff",
+            "baseToken": "atomic.common.100",
+            "opacityToken": "opacity.8",
+            "opacity": 0.08,
+            "alphaHex": "14"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[17], opacity[61])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:301",
+          "alpha": {
+            "base": "#212225",
+            "baseToken": "atomic.coolNeutral.17",
+            "opacityToken": "opacity.61",
+            "opacity": 0.61,
+            "alphaHex": "9C"
+          }
+        }
+      },
+      "effect.transparent.secondary": {
+        "light": "#ffffff47",
+        "dark": "#2122259C",
+        "usage": "Chrome 효과를 줄 때 쓰는 투명도 포함 배경 (Android에서만 사용)",
+        "lightSource": {
+          "expr": "addHexOpacity(atomic.common[100], opacity[28])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:140",
+          "alpha": {
+            "base": "#ffffff",
+            "baseToken": "atomic.common.100",
+            "opacityToken": "opacity.28",
+            "opacity": 0.28,
+            "alphaHex": "47"
+          }
+        },
+        "darkSource": {
+          "expr": "addHexOpacity(atomic.coolNeutral[17], opacity[61])",
+          "file": "montage-web-main/packages/theme/src/theme/semantic/index.ts:302",
+          "alpha": {
+            "base": "#212225",
+            "baseToken": "atomic.coolNeutral.17",
+            "opacityToken": "opacity.61",
+            "opacity": 0.61,
+            "alphaHex": "9C"
+          }
+        }
+      }
+    },
+    "atomic": {
+      "blue.10": {
+        "light": "#001536",
+        "dark": "#001536",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts"
+      },
+      "blue.20": {
+        "light": "#002966",
+        "dark": "#002966",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts"
+      },
+      "blue.30": {
+        "light": "#003E9C",
+        "dark": "#003E9C",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts"
+      },
+      "blue.40": {
+        "light": "#0054D1",
+        "dark": "#0054D1",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 1개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts",
+        "referencedBy": [
+          "semantic.surface.brand.heavy"
+        ]
+      },
+      "blue.45": {
+        "light": "#005EEB",
+        "dark": "#005EEB",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 1개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts",
+        "referencedBy": [
+          "semantic.surface.brand.strong"
+        ]
+      },
+      "blue.50": {
+        "light": "#0066FF",
+        "dark": "#0066FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 8개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts",
+        "referencedBy": [
+          "semantic.foreground.brand.inverse",
+          "semantic.foreground.brand.primary",
+          "semantic.line.brand.focus",
+          "semantic.line.brand.primary",
+          "semantic.line.brand.strong",
+          "semantic.surface.brand.heavy",
+          "semantic.surface.brand.primary",
+          "semantic.surface.brand.subtle"
+        ]
+      },
+      "blue.55": {
+        "light": "#1A75FF",
+        "dark": "#1A75FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 1개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts",
+        "referencedBy": [
+          "semantic.surface.brand.strong"
+        ]
+      },
+      "blue.60": {
+        "light": "#3385FF",
+        "dark": "#3385FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 7개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts",
+        "referencedBy": [
+          "semantic.foreground.brand.inverse",
+          "semantic.foreground.brand.primary",
+          "semantic.line.brand.focus",
+          "semantic.line.brand.primary",
+          "semantic.line.brand.strong",
+          "semantic.surface.brand.primary",
+          "semantic.surface.brand.subtle"
+        ]
+      },
+      "blue.65": {
+        "light": "#4F95FF",
+        "dark": "#4F95FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts"
+      },
+      "blue.70": {
+        "light": "#69A5FF",
+        "dark": "#69A5FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts"
+      },
+      "blue.80": {
+        "light": "#9EC5FF",
+        "dark": "#9EC5FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts"
+      },
+      "blue.90": {
+        "light": "#C9DEFE",
+        "dark": "#C9DEFE",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts"
+      },
+      "blue.95": {
+        "light": "#EAF2FE",
+        "dark": "#EAF2FE",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts"
+      },
+      "blue.99": {
+        "light": "#F7FBFF",
+        "dark": "#F7FBFF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/blue.ts"
+      },
+      "common.0": {
+        "light": "#000000",
+        "dark": "#000000",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/common.ts",
+        "referencedBy": [
+          "semantic.foreground.neutral.strong",
+          "semantic.static.black"
+        ]
+      },
+      "common.100": {
+        "light": "#ffffff",
+        "dark": "#ffffff",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 8개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/common.ts",
+        "referencedBy": [
+          "semantic.background.neutral.primary",
+          "semantic.effect.transparent.primary",
+          "semantic.effect.transparent.secondary",
+          "semantic.foreground.neutral.strong",
+          "semantic.static.white",
+          "semantic.surface.elevated.primary",
+          "semantic.surface.neutral.inverse",
+          "semantic.surface.neutral.primary"
+        ]
+      },
+      "coolNeutral.5": {
+        "light": "#0F0F10",
+        "dark": "#0F0F10",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 1개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.background.neutral.secondary"
+        ]
+      },
+      "coolNeutral.7": {
+        "light": "#141415",
+        "dark": "#141415",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 1개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.surface.elevated.secondary"
+        ]
+      },
+      "coolNeutral.10": {
+        "light": "#171719",
+        "dark": "#171719",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 3개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.effect.dimmer.primary",
+          "semantic.foreground.neutral.inverse",
+          "semantic.foreground.neutral.primary"
+        ]
+      },
+      "coolNeutral.15": {
+        "light": "#1B1C1E",
+        "dark": "#1B1C1E",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 3개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.background.neutral.primary",
+          "semantic.surface.neutral.inverse",
+          "semantic.surface.neutral.primary"
+        ]
+      },
+      "coolNeutral.17": {
+        "light": "#212225",
+        "dark": "#212225",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 3개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.effect.transparent.primary",
+          "semantic.effect.transparent.secondary",
+          "semantic.surface.elevated.primary"
+        ]
+      },
+      "coolNeutral.20": {
+        "light": "#292A2D",
+        "dark": "#292A2D",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts"
+      },
+      "coolNeutral.22": {
+        "light": "#2E2F33",
+        "dark": "#2E2F33",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 3개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.foreground.neutral.secondary",
+          "semantic.line.neutral.tertiaryOpaque",
+          "semantic.surface.disable.primary"
+        ]
+      },
+      "coolNeutral.23": {
+        "light": "#333438",
+        "dark": "#333438",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 1개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.line.neutral.secondaryOpaque"
+        ]
+      },
+      "coolNeutral.25": {
+        "light": "#37383C",
+        "dark": "#37383C",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 4개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.foreground.disable.primary",
+          "semantic.foreground.neutral.quaternary",
+          "semantic.foreground.neutral.tertiary",
+          "semantic.line.neutral.primaryOpaque"
+        ]
+      },
+      "coolNeutral.30": {
+        "light": "#46474C",
+        "dark": "#46474C",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts"
+      },
+      "coolNeutral.40": {
+        "light": "#5A5C63",
+        "dark": "#5A5C63",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 1개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.foreground.inactive.primary"
+        ]
+      },
+      "coolNeutral.50": {
+        "light": "#70737C",
+        "dark": "#70737C",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 6개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.line.neutral.primary",
+          "semantic.line.neutral.secondary",
+          "semantic.line.neutral.tertiary",
+          "semantic.surface.neutral.secondary",
+          "semantic.surface.neutral.strong",
+          "semantic.surface.neutral.tertiary"
+        ]
+      },
+      "coolNeutral.60": {
+        "light": "#878A93",
+        "dark": "#878A93",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts"
+      },
+      "coolNeutral.70": {
+        "light": "#989BA2",
+        "dark": "#989BA2",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.foreground.disable.primary",
+          "semantic.foreground.inactive.primary"
+        ]
+      },
+      "coolNeutral.80": {
+        "light": "#AEB0B6",
+        "dark": "#AEB0B6",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.foreground.neutral.quaternary",
+          "semantic.foreground.neutral.tertiary"
+        ]
+      },
+      "coolNeutral.90": {
+        "light": "#C2C4C8",
+        "dark": "#C2C4C8",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 1개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.foreground.neutral.secondary"
+        ]
+      },
+      "coolNeutral.95": {
+        "light": "#DBDCDF",
+        "dark": "#DBDCDF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts"
+      },
+      "coolNeutral.96": {
+        "light": "#E1E2E4",
+        "dark": "#E1E2E4",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 1개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.line.neutral.primaryOpaque"
+        ]
+      },
+      "coolNeutral.97": {
+        "light": "#EAEBEC",
+        "dark": "#EAEBEC",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 1개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.line.neutral.secondaryOpaque"
+        ]
+      },
+      "coolNeutral.98": {
+        "light": "#F4F4F5",
+        "dark": "#F4F4F5",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.line.neutral.tertiaryOpaque",
+          "semantic.surface.disable.primary"
+        ]
+      },
+      "coolNeutral.99": {
+        "light": "#F7F7F8",
+        "dark": "#F7F7F8",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 4개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/coolNeutral.ts",
+        "referencedBy": [
+          "semantic.background.neutral.secondary",
+          "semantic.foreground.neutral.inverse",
+          "semantic.foreground.neutral.primary",
+          "semantic.surface.elevated.secondary"
+        ]
+      },
+      "cyan.10": {
+        "light": "#00252B",
+        "dark": "#00252B",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/cyan.ts"
+      },
+      "cyan.20": {
+        "light": "#004854",
+        "dark": "#004854",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/cyan.ts"
+      },
+      "cyan.30": {
+        "light": "#006F82",
+        "dark": "#006F82",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/cyan.ts"
+      },
+      "cyan.40": {
+        "light": "#0098B2",
+        "dark": "#0098B2",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/cyan.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.cyan",
+          "semantic.line.accent.cyan"
+        ]
+      },
+      "cyan.50": {
+        "light": "#00BDDE",
+        "dark": "#00BDDE",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 4개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/cyan.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.cyan",
+          "semantic.line.accent.cyan",
+          "semantic.surface.accent.cyan",
+          "semantic.surface.accent.cyanOpaque"
+        ]
+      },
+      "cyan.60": {
+        "light": "#28D0ED",
+        "dark": "#28D0ED",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/cyan.ts",
+        "referencedBy": [
+          "semantic.surface.accent.cyan",
+          "semantic.surface.accent.cyanOpaque"
+        ]
+      },
+      "cyan.70": {
+        "light": "#57DFF7",
+        "dark": "#57DFF7",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/cyan.ts"
+      },
+      "cyan.80": {
+        "light": "#8AEDFF",
+        "dark": "#8AEDFF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/cyan.ts"
+      },
+      "cyan.90": {
+        "light": "#B5F4FF",
+        "dark": "#B5F4FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/cyan.ts"
+      },
+      "cyan.95": {
+        "light": "#DEFAFF",
+        "dark": "#DEFAFF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/cyan.ts"
+      },
+      "cyan.99": {
+        "light": "#F7FEFF",
+        "dark": "#F7FEFF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/cyan.ts"
+      },
+      "green.10": {
+        "light": "#00240C",
+        "dark": "#00240C",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/green.ts"
+      },
+      "green.20": {
+        "light": "#004517",
+        "dark": "#004517",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/green.ts"
+      },
+      "green.30": {
+        "light": "#006E25",
+        "dark": "#006E25",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/green.ts"
+      },
+      "green.40": {
+        "light": "#009632",
+        "dark": "#009632",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/green.ts"
+      },
+      "green.50": {
+        "light": "#00BF40",
+        "dark": "#00BF40",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 3개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/green.ts",
+        "referencedBy": [
+          "semantic.foreground.positive.primary",
+          "semantic.line.positive.primary",
+          "semantic.surface.positive.primary"
+        ]
+      },
+      "green.60": {
+        "light": "#1ED45A",
+        "dark": "#1ED45A",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 3개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/green.ts",
+        "referencedBy": [
+          "semantic.foreground.positive.primary",
+          "semantic.line.positive.primary",
+          "semantic.surface.positive.primary"
+        ]
+      },
+      "green.70": {
+        "light": "#49E57D",
+        "dark": "#49E57D",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/green.ts"
+      },
+      "green.80": {
+        "light": "#7DF5A5",
+        "dark": "#7DF5A5",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/green.ts"
+      },
+      "green.90": {
+        "light": "#ACFCC7",
+        "dark": "#ACFCC7",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/green.ts"
+      },
+      "green.95": {
+        "light": "#D9FFE6",
+        "dark": "#D9FFE6",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/green.ts"
+      },
+      "green.99": {
+        "light": "#F2FFF6",
+        "dark": "#F2FFF6",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/green.ts"
+      },
+      "lightBlue.10": {
+        "light": "#002130",
+        "dark": "#002130",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lightBlue.ts"
+      },
+      "lightBlue.20": {
+        "light": "#004261",
+        "dark": "#004261",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lightBlue.ts"
+      },
+      "lightBlue.30": {
+        "light": "#006796",
+        "dark": "#006796",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lightBlue.ts"
+      },
+      "lightBlue.40": {
+        "light": "#008DCF",
+        "dark": "#008DCF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lightBlue.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.lightBlue",
+          "semantic.line.accent.lightBlue"
+        ]
+      },
+      "lightBlue.50": {
+        "light": "#00AEFF",
+        "dark": "#00AEFF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 4개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lightBlue.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.lightBlue",
+          "semantic.line.accent.lightBlue",
+          "semantic.surface.accent.lightBlue",
+          "semantic.surface.accent.lightBlueOpaque"
+        ]
+      },
+      "lightBlue.60": {
+        "light": "#3DC2FF",
+        "dark": "#3DC2FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lightBlue.ts",
+        "referencedBy": [
+          "semantic.surface.accent.lightBlue",
+          "semantic.surface.accent.lightBlueOpaque"
+        ]
+      },
+      "lightBlue.70": {
+        "light": "#70D2FF",
+        "dark": "#70D2FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lightBlue.ts"
+      },
+      "lightBlue.80": {
+        "light": "#A1E1FF",
+        "dark": "#A1E1FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lightBlue.ts"
+      },
+      "lightBlue.90": {
+        "light": "#C4ECFE",
+        "dark": "#C4ECFE",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lightBlue.ts"
+      },
+      "lightBlue.95": {
+        "light": "#E5F6FE",
+        "dark": "#E5F6FE",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lightBlue.ts"
+      },
+      "lightBlue.99": {
+        "light": "#F7FDFF",
+        "dark": "#F7FDFF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lightBlue.ts"
+      },
+      "lime.10": {
+        "light": "#112900",
+        "dark": "#112900",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts"
+      },
+      "lime.20": {
+        "light": "#225200",
+        "dark": "#225200",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts"
+      },
+      "lime.30": {
+        "light": "#347D00",
+        "dark": "#347D00",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts"
+      },
+      "lime.37": {
+        "light": "#429E00",
+        "dark": "#429E00",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.lime",
+          "semantic.line.accent.lime"
+        ]
+      },
+      "lime.40": {
+        "light": "#48AD00",
+        "dark": "#48AD00",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts"
+      },
+      "lime.50": {
+        "light": "#58CF04",
+        "dark": "#58CF04",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 4개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.lime",
+          "semantic.line.accent.lime",
+          "semantic.surface.accent.lime",
+          "semantic.surface.accent.limeOpaque"
+        ]
+      },
+      "lime.60": {
+        "light": "#6BE016",
+        "dark": "#6BE016",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts",
+        "referencedBy": [
+          "semantic.surface.accent.lime",
+          "semantic.surface.accent.limeOpaque"
+        ]
+      },
+      "lime.70": {
+        "light": "#88F03E",
+        "dark": "#88F03E",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts"
+      },
+      "lime.80": {
+        "light": "#AEF779",
+        "dark": "#AEF779",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts"
+      },
+      "lime.90": {
+        "light": "#CCFCA9",
+        "dark": "#CCFCA9",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts"
+      },
+      "lime.95": {
+        "light": "#E6FFD4",
+        "dark": "#E6FFD4",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts"
+      },
+      "lime.99": {
+        "light": "#F8FFF2",
+        "dark": "#F8FFF2",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/lime.ts"
+      },
+      "neutral.5": {
+        "light": "#0F0F0F",
+        "dark": "#0F0F0F",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.10": {
+        "light": "#171717",
+        "dark": "#171717",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.15": {
+        "light": "#1C1C1C",
+        "dark": "#1C1C1C",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.20": {
+        "light": "#2A2A2A",
+        "dark": "#2A2A2A",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.22": {
+        "light": "#303030",
+        "dark": "#303030",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.30": {
+        "light": "#474747",
+        "dark": "#474747",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.40": {
+        "light": "#5C5C5C",
+        "dark": "#5C5C5C",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.50": {
+        "light": "#737373",
+        "dark": "#737373",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.60": {
+        "light": "#8A8A8A",
+        "dark": "#8A8A8A",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.70": {
+        "light": "#9B9B9B",
+        "dark": "#9B9B9B",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.80": {
+        "light": "#B0B0B0",
+        "dark": "#B0B0B0",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.90": {
+        "light": "#C4C4C4",
+        "dark": "#C4C4C4",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.95": {
+        "light": "#DCDCDC",
+        "dark": "#DCDCDC",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "neutral.99": {
+        "light": "#F7F7F7",
+        "dark": "#F7F7F7",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/neutral.ts"
+      },
+      "orange.10": {
+        "light": "#361E00",
+        "dark": "#361E00",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts"
+      },
+      "orange.20": {
+        "light": "#663A00",
+        "dark": "#663A00",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts"
+      },
+      "orange.30": {
+        "light": "#9C5800",
+        "dark": "#9C5800",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts"
+      },
+      "orange.39": {
+        "light": "#D17600",
+        "dark": "#D17600",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts"
+      },
+      "orange.40": {
+        "light": "#D47800",
+        "dark": "#D47800",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts"
+      },
+      "orange.50": {
+        "light": "#FF9200",
+        "dark": "#FF9200",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 3개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts",
+        "referencedBy": [
+          "semantic.foreground.cautionary.primary",
+          "semantic.line.cautionary.primary",
+          "semantic.surface.cautionary.primary"
+        ]
+      },
+      "orange.60": {
+        "light": "#FFA938",
+        "dark": "#FFA938",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 3개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts",
+        "referencedBy": [
+          "semantic.foreground.cautionary.primary",
+          "semantic.line.cautionary.primary",
+          "semantic.surface.cautionary.primary"
+        ]
+      },
+      "orange.70": {
+        "light": "#FFC06E",
+        "dark": "#FFC06E",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts"
+      },
+      "orange.80": {
+        "light": "#FFD49C",
+        "dark": "#FFD49C",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts"
+      },
+      "orange.90": {
+        "light": "#FEE6C6",
+        "dark": "#FEE6C6",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts"
+      },
+      "orange.95": {
+        "light": "#FEF4E6",
+        "dark": "#FEF4E6",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts"
+      },
+      "orange.99": {
+        "light": "#FFFCF7",
+        "dark": "#FFFCF7",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/orange.ts"
+      },
+      "pink.10": {
+        "light": "#3D0133",
+        "dark": "#3D0133",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts"
+      },
+      "pink.20": {
+        "light": "#730560",
+        "dark": "#730560",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts"
+      },
+      "pink.30": {
+        "light": "#A81690",
+        "dark": "#A81690",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts"
+      },
+      "pink.40": {
+        "light": "#D331B8",
+        "dark": "#D331B8",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts"
+      },
+      "pink.46": {
+        "light": "#E846CD",
+        "dark": "#E846CD",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.pink",
+          "semantic.line.accent.pink"
+        ]
+      },
+      "pink.50": {
+        "light": "#F553DA",
+        "dark": "#F553DA",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts",
+        "referencedBy": [
+          "semantic.surface.accent.pink",
+          "semantic.surface.accent.pinkOpaque"
+        ]
+      },
+      "pink.60": {
+        "light": "#FA73E3",
+        "dark": "#FA73E3",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 4개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.pink",
+          "semantic.line.accent.pink",
+          "semantic.surface.accent.pink",
+          "semantic.surface.accent.pinkOpaque"
+        ]
+      },
+      "pink.70": {
+        "light": "#FF94ED",
+        "dark": "#FF94ED",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts"
+      },
+      "pink.80": {
+        "light": "#FFB8F3",
+        "dark": "#FFB8F3",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts"
+      },
+      "pink.90": {
+        "light": "#FED3F7",
+        "dark": "#FED3F7",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts"
+      },
+      "pink.95": {
+        "light": "#FEECFB",
+        "dark": "#FEECFB",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts"
+      },
+      "pink.99": {
+        "light": "#FFFAFE",
+        "dark": "#FFFAFE",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/pink.ts"
+      },
+      "purple.10": {
+        "light": "#290247",
+        "dark": "#290247",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/purple.ts"
+      },
+      "purple.20": {
+        "light": "#580A7D",
+        "dark": "#580A7D",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/purple.ts"
+      },
+      "purple.30": {
+        "light": "#861CB8",
+        "dark": "#861CB8",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/purple.ts"
+      },
+      "purple.40": {
+        "light": "#AD36E3",
+        "dark": "#AD36E3",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/purple.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.purple",
+          "semantic.line.accent.purple"
+        ]
+      },
+      "purple.50": {
+        "light": "#CB59FF",
+        "dark": "#CB59FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/purple.ts",
+        "referencedBy": [
+          "semantic.surface.accent.purple",
+          "semantic.surface.accent.purpleOpaque"
+        ]
+      },
+      "purple.60": {
+        "light": "#D478FF",
+        "dark": "#D478FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 4개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/purple.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.purple",
+          "semantic.line.accent.purple",
+          "semantic.surface.accent.purple",
+          "semantic.surface.accent.purpleOpaque"
+        ]
+      },
+      "purple.70": {
+        "light": "#DE96FF",
+        "dark": "#DE96FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/purple.ts"
+      },
+      "purple.80": {
+        "light": "#E9BAFF",
+        "dark": "#E9BAFF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/purple.ts"
+      },
+      "purple.90": {
+        "light": "#F2D6FF",
+        "dark": "#F2D6FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/purple.ts"
+      },
+      "purple.95": {
+        "light": "#F9EDFF",
+        "dark": "#F9EDFF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/purple.ts"
+      },
+      "purple.99": {
+        "light": "#FEFBFF",
+        "dark": "#FEFBFF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/purple.ts"
+      },
+      "red.10": {
+        "light": "#3B0101",
+        "dark": "#3B0101",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/red.ts"
+      },
+      "red.20": {
+        "light": "#730303",
+        "dark": "#730303",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/red.ts"
+      },
+      "red.30": {
+        "light": "#B00C0C",
+        "dark": "#B00C0C",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/red.ts"
+      },
+      "red.40": {
+        "light": "#E52222",
+        "dark": "#E52222",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 1개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/red.ts",
+        "referencedBy": [
+          "semantic.foreground.negative.strong"
+        ]
+      },
+      "red.50": {
+        "light": "#FF4242",
+        "dark": "#FF4242",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 6개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/red.ts",
+        "referencedBy": [
+          "semantic.foreground.negative.primary",
+          "semantic.line.negative.focus",
+          "semantic.line.negative.primary",
+          "semantic.line.negative.strong",
+          "semantic.surface.negative.primary",
+          "semantic.surface.negative.strong"
+        ]
+      },
+      "red.60": {
+        "light": "#FF6363",
+        "dark": "#FF6363",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 7개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/red.ts",
+        "referencedBy": [
+          "semantic.foreground.negative.primary",
+          "semantic.foreground.negative.strong",
+          "semantic.line.negative.focus",
+          "semantic.line.negative.primary",
+          "semantic.line.negative.strong",
+          "semantic.surface.negative.primary",
+          "semantic.surface.negative.strong"
+        ]
+      },
+      "red.70": {
+        "light": "#FF8C8C",
+        "dark": "#FF8C8C",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/red.ts"
+      },
+      "red.80": {
+        "light": "#FFB5B5",
+        "dark": "#FFB5B5",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/red.ts"
+      },
+      "red.90": {
+        "light": "#FED5D5",
+        "dark": "#FED5D5",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/red.ts"
+      },
+      "red.95": {
+        "light": "#FEECEC",
+        "dark": "#FEECEC",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/red.ts"
+      },
+      "red.99": {
+        "light": "#FFFAFA",
+        "dark": "#FFFAFA",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/red.ts"
+      },
+      "violet.10": {
+        "light": "#11024D",
+        "dark": "#11024D",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts"
+      },
+      "violet.20": {
+        "light": "#23098F",
+        "dark": "#23098F",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts"
+      },
+      "violet.30": {
+        "light": "#3A16C9",
+        "dark": "#3A16C9",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts"
+      },
+      "violet.40": {
+        "light": "#4F29E5",
+        "dark": "#4F29E5",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts"
+      },
+      "violet.45": {
+        "light": "#5B37ED",
+        "dark": "#5B37ED",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.violet",
+          "semantic.line.accent.violet"
+        ]
+      },
+      "violet.50": {
+        "light": "#6541F2",
+        "dark": "#6541F2",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts",
+        "referencedBy": [
+          "semantic.surface.accent.violet",
+          "semantic.surface.accent.violetOpaque"
+        ]
+      },
+      "violet.60": {
+        "light": "#7D5EF7",
+        "dark": "#7D5EF7",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts",
+        "referencedBy": [
+          "semantic.surface.accent.violet",
+          "semantic.surface.accent.violetOpaque"
+        ]
+      },
+      "violet.70": {
+        "light": "#9E86FC",
+        "dark": "#9E86FC",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 토큰 2개가 light 또는 dark 에서 이 값을 참조",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts",
+        "referencedBy": [
+          "semantic.foreground.accent.violet",
+          "semantic.line.accent.violet"
+        ]
+      },
+      "violet.80": {
+        "light": "#C0B0FF",
+        "dark": "#C0B0FF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts"
+      },
+      "violet.90": {
+        "light": "#DBD3FE",
+        "dark": "#DBD3FE",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts"
+      },
+      "violet.95": {
+        "light": "#F0ECFE",
+        "dark": "#F0ECFE",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts"
+      },
+      "violet.99": {
+        "light": "#FBFAFF",
+        "dark": "#FBFAFF",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/violet.ts"
+      },
+      "redOrange.10": {
+        "light": "#290F00",
+        "dark": "#290F00",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      },
+      "redOrange.20": {
+        "light": "#592100",
+        "dark": "#592100",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      },
+      "redOrange.30": {
+        "light": "#913500",
+        "dark": "#913500",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      },
+      "redOrange.40": {
+        "light": "#C94A00",
+        "dark": "#C94A00",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      },
+      "redOrange.48": {
+        "light": "#F55A00",
+        "dark": "#F55A00",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      },
+      "redOrange.50": {
+        "light": "#FF5E00",
+        "dark": "#FF5E00",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      },
+      "redOrange.60": {
+        "light": "#FF7B2E",
+        "dark": "#FF7B2E",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      },
+      "redOrange.70": {
+        "light": "#FF9B61",
+        "dark": "#FF9B61",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      },
+      "redOrange.80": {
+        "light": "#FFBD96",
+        "dark": "#FFBD96",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      },
+      "redOrange.90": {
+        "light": "#FED9C4",
+        "dark": "#FED9C4",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      },
+      "redOrange.95": {
+        "light": "#FEEEE5",
+        "dark": "#FEEEE5",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      },
+      "redOrange.99": {
+        "light": "#FFFAF7",
+        "dark": "#FFFAF7",
+        "usage": "원색 팔레트. 테마(light/dark) 공통. semantic 색 토큰에서는 참조하지 않음",
+        "source": "montage-web-main/packages/theme/src/theme/atomic/redOrange.ts"
+      }
+    }
+  },
+  "elevation": {
+    "normal.xsmall": {
+      "light": "0px 1px 2px -1px #1717171A",
+      "dark": "0px 1px 2px -1px #1717171A",
+      "usage": "평면에 가깝지만 미세한 구분이 필요한 경우 (레벨 1)",
+      "property": "box-shadow",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:146"
+    },
+    "normal.small": {
+      "light": "0px 2px 4px -2px #1717170F, 0px 4px 6px -1px #1717170F",
+      "dark": "0px 2px 4px -2px #1717170F, 0px 4px 6px -1px #1717170F",
+      "usage": "페이지 위에 떠 있는 경우 (레벨 2)",
+      "property": "box-shadow",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:147"
+    },
+    "normal.medium": {
+      "light": "0px 4px 6px -2px #17171712, 0px 10px 15px -3px #17171712",
+      "dark": "0px 4px 6px -2px #17171712, 0px 10px 15px -3px #17171712",
+      "usage": "상호작용 상태에서 강조가 필요한 경우 (레벨 3)",
+      "property": "box-shadow",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:148"
+    },
+    "normal.large": {
+      "light": "0px 6px 10px -4px #17171714, 0px 16px 24px -6px #17171714",
+      "dark": "0px 6px 10px -4px #17171714, 0px 16px 24px -6px #17171714",
+      "usage": "일시적으로 주요한 정보를 표시하는 더 높은 레이어의 경우 (레벨 4)",
+      "property": "box-shadow",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:149"
+    },
+    "normal.xlarge": {
+      "light": "0px 10px 15px -5px #1717171A, 0px 24px 38px -10px #1717171F",
+      "dark": "0px 10px 15px -5px #1717171A, 0px 24px 38px -10px #1717171F",
+      "usage": "사용자의 시선을 완전히 집중시켜야 하는 주요한 오버레이인 경우 (레벨 5)",
+      "property": "box-shadow",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:150"
+    },
+    "drop.xsmall": {
+      "light": "drop-shadow(0px 1px 0.5px #1717170D)",
+      "dark": "drop-shadow(0px 1px 0.5px #1717170D)",
+      "usage": "CSS filter용 drop-shadow 버전 (normal.xsmall 과 같은 단계 이름). 문서에 용도 설명 없음",
+      "property": "filter",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:153"
+    },
+    "drop.small": {
+      "light": "drop-shadow(0px 2px 1px #17171708) drop-shadow(0px 4px 2.5px #17171708)",
+      "dark": "drop-shadow(0px 2px 1px #17171708) drop-shadow(0px 4px 2.5px #17171708)",
+      "usage": "CSS filter용 drop-shadow 버전 (normal.small 과 같은 단계 이름). 문서에 용도 설명 없음",
+      "property": "filter",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:154"
+    },
+    "drop.medium": {
+      "light": "drop-shadow(0px 4px 2px #17171709) drop-shadow(0px 10px 6px #17171709)",
+      "dark": "drop-shadow(0px 4px 2px #17171709) drop-shadow(0px 10px 6px #17171709)",
+      "usage": "CSS filter용 drop-shadow 버전 (normal.medium 과 같은 단계 이름). 문서에 용도 설명 없음",
+      "property": "filter",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:155"
+    },
+    "drop.large": {
+      "light": "drop-shadow(0px 6px 3px #1717170A) drop-shadow(0px 16px 9px #17171708)",
+      "dark": "drop-shadow(0px 6px 3px #1717170A) drop-shadow(0px 16px 9px #17171708)",
+      "usage": "CSS filter용 drop-shadow 버전 (normal.large 과 같은 단계 이름). 문서에 용도 설명 없음",
+      "property": "filter",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:156"
+    },
+    "drop.xlarge": {
+      "light": "drop-shadow(0px 10px 5px #1717170D) drop-shadow(0px 24px 14px #1717170F)",
+      "dark": "drop-shadow(0px 10px 5px #1717170D) drop-shadow(0px 24px 14px #1717170F)",
+      "usage": "CSS filter용 drop-shadow 버전 (normal.xlarge 과 같은 단계 이름). 문서에 용도 설명 없음",
+      "property": "filter",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:157"
+    },
+    "spread.small": {
+      "light": "0px 0px 60px 0px #1717171A",
+      "dark": "0px 0px 60px 0px #1717171A",
+      "usage": "배경과 콘텐츠의 경계 사방에 구분이 필요한 경우 (Dialog처럼 사방으로 퍼지는 그림자, 레벨 1)",
+      "property": "box-shadow",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:160"
+    },
+    "spread.medium": {
+      "light": "0px 15px 75px 0px #17171729",
+      "dark": "0px 15px 75px 0px #17171729",
+      "usage": "경계 분리와 함께 보다 강조가 필요한 경우 (Dialog처럼 사방으로 퍼지는 그림자, 레벨 2)",
+      "property": "box-shadow",
+      "source": "montage-web-main/packages/theme/src/theme/semantic/index.ts:161"
+    }
+  },
+  "typography": {
+    "display1": {
+      "fontSize": "3.5rem",
+      "lineHeight": "4.5rem",
+      "letterSpacing": "-0.0319em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "docs": {
+        "fontSize": "56px",
+        "lineHeight": "72px (1.286)",
+        "letterSpacing": "-0.0319em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "display1",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "display2": {
+      "fontSize": "2.5rem",
+      "lineHeight": "3.25rem",
+      "letterSpacing": "-0.0282em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "docs": {
+        "fontSize": "40px",
+        "lineHeight": "52px (1.3)",
+        "letterSpacing": "-0.0282em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "display2",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "display3": {
+      "fontSize": "2.25rem",
+      "lineHeight": "3rem",
+      "letterSpacing": "-0.027em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "docs": {
+        "fontSize": "36px",
+        "lineHeight": "48px (1.334)",
+        "letterSpacing": "-0.027em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "display3",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "title1": {
+      "fontSize": "2rem",
+      "lineHeight": "2.75rem",
+      "letterSpacing": "-0.0253em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "docs": {
+        "fontSize": "32px",
+        "lineHeight": "44px (1.375)",
+        "letterSpacing": "-0.0253em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "title1",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "title2": {
+      "fontSize": "1.75rem",
+      "lineHeight": "2.375rem",
+      "letterSpacing": "-0.0236em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "docs": {
+        "fontSize": "28px",
+        "lineHeight": "38px (1.358)",
+        "letterSpacing": "-0.0236em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "title2",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "title3": {
+      "fontSize": "1.5rem",
+      "lineHeight": "2rem",
+      "letterSpacing": "-0.023em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "docs": {
+        "fontSize": "24px",
+        "lineHeight": "32px (1.334)",
+        "letterSpacing": "-0.023em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "title3",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "heading1": {
+      "fontSize": "1.375rem",
+      "lineHeight": "1.875rem",
+      "letterSpacing": "-0.0194em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "22px",
+        "lineHeight": "30px (1.364)",
+        "letterSpacing": "-0.0194em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "heading1",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "heading2": {
+      "fontSize": "1.25rem",
+      "lineHeight": "1.75rem",
+      "letterSpacing": "-0.012em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "20px",
+        "lineHeight": "28px (1.4)",
+        "letterSpacing": "-0.012em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "heading2",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "headline1": {
+      "fontSize": "1.125rem",
+      "lineHeight": "1.625rem",
+      "letterSpacing": "-0.002em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "18px",
+        "lineHeight": "26px (1.444)",
+        "letterSpacing": "-0.002em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "headline1",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "headline2": {
+      "fontSize": "1.0625rem",
+      "lineHeight": "1.5rem",
+      "letterSpacing": "0em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "17px",
+        "lineHeight": "26px (1.412)",
+        "letterSpacing": "0em"
+      },
+      "docsMismatch": [
+        "lineHeight: 문서 26px (1.412), 소스 1.5rem(=24px) (값은 소스를 따름)"
+      ],
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "headline2",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "body1": {
+      "fontSize": "1rem",
+      "lineHeight": "1.5rem",
+      "letterSpacing": "0.0057em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "16px",
+        "lineHeight": "24px (1.5)",
+        "letterSpacing": "0.0057em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "body1",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "body1-reading": {
+      "fontSize": "1rem",
+      "lineHeight": "1.625rem",
+      "letterSpacing": "0.0057em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "16px",
+        "lineHeight": "26px (1.625)",
+        "letterSpacing": "0.0057em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "body1Reading",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "body2": {
+      "fontSize": "0.9375rem",
+      "lineHeight": "1.375rem",
+      "letterSpacing": "0.0096em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "15px",
+        "lineHeight": "22px (1.467)",
+        "letterSpacing": "0.0096em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "body2",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "body2-reading": {
+      "fontSize": "0.9375rem",
+      "lineHeight": "1.5rem",
+      "letterSpacing": "0.0096em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "15px",
+        "lineHeight": "24px (1.6)",
+        "letterSpacing": "0.0096em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "body2Reading",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "label1": {
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem",
+      "letterSpacing": "0.0145em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "14px",
+        "lineHeight": "20px (1.429)",
+        "letterSpacing": "0.0145em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "label1",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "label1-reading": {
+      "fontSize": "0.875rem",
+      "lineHeight": "1.375rem",
+      "letterSpacing": "0.0145em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "14px",
+        "lineHeight": "22px (1.571)",
+        "letterSpacing": "0.0145em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "label1Reading",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "label2": {
+      "fontSize": "0.8125rem",
+      "lineHeight": "1.125rem",
+      "letterSpacing": "0.0194em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "13px",
+        "lineHeight": "18px (1.385)",
+        "letterSpacing": "0.0194em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "label2",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "caption1": {
+      "fontSize": "0.75rem",
+      "lineHeight": "1rem",
+      "letterSpacing": "0.0252em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "12px",
+        "lineHeight": "16px (1.334)",
+        "letterSpacing": "0.0252em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "caption1",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    },
+    "caption2": {
+      "fontSize": "0.6875rem",
+      "lineHeight": "0.875rem",
+      "letterSpacing": "0.0311em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "docs": {
+        "fontSize": "11px",
+        "lineHeight": "14px (1.273)",
+        "letterSpacing": "0.0311em"
+      },
+      "usage": "변형별 용도는 문서에 설명 없음. 이름(크기 단계)으로만 구분",
+      "themeKey": "caption2",
+      "source": "montage-web-main/packages/theme/src/theme/typography/index.ts"
+    }
+  },
+  "radius": {
+    "0": {
+      "value": "0px",
+      "themeToken": [
+        "theme.radius.0"
+      ],
+      "usage": "icon-button, modal, page-counter, thumbnail 에서 사용",
+      "usedCount": 5,
+      "usedIn": [
+        "icon-button/style.ts:348",
+        "icon-button/style.ts:354",
+        "modal/style.ts:371",
+        "page-counter/style.ts:55",
+        "thumbnail/style.ts:102"
+      ]
+    },
+    "3": {
+      "value": "3px",
+      "themeToken": null,
+      "usage": "skeleton 에서 사용",
+      "usedCount": 1,
+      "usedIn": [
+        "skeleton/style.ts:128"
+      ]
+    },
+    "5": {
+      "value": "5px",
+      "themeToken": null,
+      "usage": "checkbox 에서 사용",
+      "usedCount": 1,
+      "usedIn": [
+        "checkbox/style.ts:37"
+      ]
+    },
+    "6": {
+      "value": "6px",
+      "themeToken": null,
+      "usage": "tooltip 에서 사용",
+      "usedCount": 1,
+      "usedIn": [
+        "tooltip/style.ts:61"
+      ]
+    },
+    "8": {
+      "value": "8px",
+      "themeToken": [
+        "theme.radius.8"
+      ],
+      "usage": "avatar, button, chip, content-badge, date-range-calendar, filter-button, icon-button, segmented-control, text-button, text-field, time-view, tooltip 에서 사용",
+      "usedCount": 23,
+      "usedIn": [
+        "avatar/style.ts:204 (theme.radius.8)",
+        "button/style.ts:177 (theme.radius.8)",
+        "chip/style.ts:57 (theme.radius.8)",
+        "content-badge/style.ts:60",
+        "content-badge/style.ts:71",
+        "date-range-calendar/style.ts:123",
+        "filter-button/style.ts:55 (theme.radius.8)",
+        "icon-button/style.ts:131 (theme.radius.8, icon-button 프리셋 medium)",
+        "icon-button/style.ts:131 (theme.radius.8, icon-button 프리셋 small)",
+        "segmented-control/style.ts:52 (theme.radius.8)",
+        "segmented-control/style.ts:62 (theme.radius.8)",
+        "segmented-control/style.ts:171 (theme.radius.8)",
+        "segmented-control/style.ts:180 (theme.radius.8)",
+        "segmented-control/style.ts:204 (theme.radius.8)",
+        "segmented-control/style.ts:215 (theme.radius.8)",
+        "text-button/style.ts:149 (theme.radius.8)",
+        "text-field/style.ts:254 (theme.radius.8)",
+        "time-view/style.ts:58 (border-top-left-radius)",
+        "time-view/style.ts:59 (border-bottom-left-radius)",
+        "time-view/style.ts:63 (border-top-right-radius)",
+        "time-view/style.ts:64 (border-bottom-right-radius)",
+        "time-view/style.ts:68",
+        "tooltip/style.ts:96"
+      ]
+    },
+    "10": {
+      "value": "10px",
+      "themeToken": [
+        "theme.radius.10"
+      ],
+      "usage": "avatar, button, chip, content-badge, filter-button, icon-button, pagination, scroll-area, section-header, segmented-control, text-button, text-field 에서 사용",
+      "usedCount": 18,
+      "usedIn": [
+        "avatar/style.ts:196 (theme.radius.10)",
+        "button/style.ts:145 (theme.radius.10)",
+        "chip/style.ts:72 (theme.radius.10)",
+        "chip/style.ts:87 (theme.radius.10)",
+        "content-badge/style.ts:49",
+        "filter-button/style.ts:78 (theme.radius.10)",
+        "filter-button/style.ts:100 (theme.radius.10)",
+        "icon-button/style.ts:131 (theme.radius.10, icon-button 프리셋 xlarge)",
+        "icon-button/style.ts:131 (theme.radius.10, icon-button 프리셋 large)",
+        "pagination/style.ts:58",
+        "scroll-area/style.ts:115",
+        "section-header/style.ts:135",
+        "segmented-control/style.ts:42 (theme.radius.10)",
+        "segmented-control/style.ts:57 (theme.radius.10)",
+        "segmented-control/style.ts:162 (theme.radius.10)",
+        "segmented-control/style.ts:193 (theme.radius.10)",
+        "text-button/style.ts:124 (theme.radius.10)",
+        "text-field/style.ts:237 (theme.radius.10)"
+      ]
+    },
+    "12": {
+      "value": "12px",
+      "themeToken": [
+        "theme.radius.12"
+      ],
+      "usage": "alert, avatar, button, card, chip, date-picker, date-range-picker, filter-button, list, popover, search-field, section-message, segmented-control, select, snackbar, table, text-area, text-field, thumbnail, time-picker, toast 에서 사용",
+      "usedCount": 21,
+      "usedIn": [
+        "alert/style.ts:38",
+        "avatar/style.ts:188 (theme.radius.12)",
+        "button/style.ts:113 (theme.radius.12)",
+        "card/style.ts:234",
+        "chip/style.ts:103 (theme.radius.12)",
+        "date-picker/style.ts:8",
+        "date-range-picker/style.ts:8",
+        "filter-button/style.ts:122 (theme.radius.12)",
+        "list/style.ts:345 (theme.radius.12)",
+        "popover/style.ts:35",
+        "search-field/style.ts:161 (theme.radius.12)",
+        "section-message/style.ts:10",
+        "segmented-control/style.ts:47 (theme.radius.12)",
+        "select/style.ts:176 (theme.radius.12)",
+        "snackbar/style.ts:45",
+        "table/style.ts:16",
+        "text-area/style.ts:127 (theme.radius.12)",
+        "text-field/style.ts:242 (theme.radius.12)",
+        "thumbnail/style.ts:96",
+        "time-picker/style.ts:8",
+        "toast/style.ts:40"
+      ]
+    },
+    "14": {
+      "value": "14px",
+      "themeToken": [
+        "theme.radius.14"
+      ],
+      "usage": "avatar, button, search-field, segmented-control, select, text-area, text-field 에서 사용",
+      "usedCount": 7,
+      "usedIn": [
+        "avatar/style.ts:180 (theme.radius.14)",
+        "button/style.ts:81 (theme.radius.14)",
+        "search-field/style.ts:143 (theme.radius.14)",
+        "segmented-control/style.ts:37 (theme.radius.14)",
+        "select/style.ts:143 (theme.radius.14)",
+        "text-area/style.ts:108 (theme.radius.14)",
+        "text-field/style.ts:225 (theme.radius.14)"
+      ]
+    },
+    "16": {
+      "value": "16px",
+      "themeToken": [
+        "theme.radius.16"
+      ],
+      "usage": "autocomplete, avatar, list, menu, popover 에서 사용",
+      "usedCount": 5,
+      "usedIn": [
+        "autocomplete/style.ts:8",
+        "avatar/style.ts:172 (theme.radius.16)",
+        "list/style.ts:231 (theme.radius.16)",
+        "menu/style.ts:14",
+        "popover/style.ts:15"
+      ]
+    },
+    "24": {
+      "value": "24px",
+      "themeToken": [
+        "theme.radius.24"
+      ],
+      "usage": "modal 에서 사용",
+      "usedCount": 4,
+      "usedIn": [
+        "modal/style.ts:268 (--modal-popup-border-radius)",
+        "modal/style.ts:298 (--modal-popup-border-radius)",
+        "modal/style.ts:328 (--modal-popup-border-radius)",
+        "modal/style.ts:402 (var(--modal-popup-border-radius, 24px) 의 기본값)"
+      ]
+    },
+    "75": {
+      "value": "75px",
+      "themeToken": null,
+      "usage": "switch 에서 사용",
+      "usedCount": 1,
+      "usedIn": [
+        "switch/style.ts:122"
+      ]
+    },
+    "100": {
+      "value": "100px",
+      "themeToken": null,
+      "usage": "switch 에서 사용",
+      "usedCount": 1,
+      "usedIn": [
+        "switch/style.ts:113"
+      ]
+    },
+    "999": {
+      "value": "999px",
+      "themeToken": null,
+      "usage": "progress-step-indicator, section-message, toast 에서 사용",
+      "usedCount": 6,
+      "usedIn": [
+        "progress-step-indicator/style.ts:47 (border-top-left-radius)",
+        "progress-step-indicator/style.ts:48 (border-bottom-left-radius)",
+        "progress-step-indicator/style.ts:52 (border-top-right-radius)",
+        "progress-step-indicator/style.ts:53 (border-bottom-right-radius)",
+        "section-message/style.ts:75",
+        "toast/style.ts:95"
+      ]
+    },
+    "1000": {
+      "value": "1000px",
+      "themeToken": null,
+      "usage": "modal, page-counter, pagination-dots, play-badge, slider, switch 에서 사용",
+      "usedCount": 6,
+      "usedIn": [
+        "modal/style.ts:891",
+        "page-counter/style.ts:23",
+        "pagination-dots/style.ts:160",
+        "play-badge/style.ts:14",
+        "slider/style.ts:11",
+        "switch/style.ts:38"
+      ]
+    },
+    "9999": {
+      "value": "9999px",
+      "themeToken": [
+        "theme.radius.full"
+      ],
+      "usage": "avatar, check-mark, checkbox, icon-button, progress-tracker, push-badge, radio, round-checkbox, slider, stepper, toggle-icon 에서 사용",
+      "usedCount": 16,
+      "usedIn": [
+        "avatar/style.ts:95 (theme.radius.full)",
+        "avatar/style.ts:98 (theme.radius.full)",
+        "avatar/style.ts:103 (theme.radius.full)",
+        "check-mark/style.ts:18",
+        "check-mark/style.ts:32",
+        "checkbox/style.ts:45",
+        "icon-button/style.ts:30 (theme.radius.full)",
+        "progress-tracker/style.ts:96",
+        "push-badge/style.ts:280 (theme.radius.full)",
+        "push-badge/style.ts:290 (theme.radius.full)",
+        "radio/style.ts:23",
+        "round-checkbox/style.ts:12",
+        "round-checkbox/style.ts:15",
+        "slider/style.ts:61",
+        "stepper/style.ts:29",
+        "toggle-icon/style.ts:16"
+      ]
+    },
+    "10000": {
+      "value": "10000px",
+      "themeToken": null,
+      "usage": "date-calendar 에서 사용",
+      "usedCount": 1,
+      "usedIn": [
+        "date-calendar/style.ts:68"
+      ]
+    },
+    "32-32-0-0": {
+      "value": "32px 32px 0px 0px",
+      "themeToken": null,
+      "usage": "modal 에서 사용",
+      "usedCount": 1,
+      "usedIn": [
+        "modal/style.ts:453"
+      ]
+    },
+    "50%": {
+      "value": "50%",
+      "themeToken": null,
+      "usage": "skeleton 에서 사용",
+      "usedCount": 1,
+      "usedIn": [
+        "skeleton/style.ts:154"
+      ]
+    }
+  },
+  "fontFamily": {
+    "base": {
+      "value": "'Pretendard Variable', 'Pretendard JP Variable', Pretendard, 'Pretendard JP', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif",
+      "usage": "body, textarea, input 의 기본 글꼴. Pretendard 를 먼저 쓰고 없으면 시스템 글꼴로 넘어간다",
+      "note": "글꼴 파일은 따로 불러와야 한다 (montage-web-main/packages/core/README.ko.md:17 \"Pretendard 를 사용하기 때문에 폰트를 불러와야 합니다.\")",
+      "source": "montage-web-main/packages/core/scripts/reset.mjs:145"
+    }
+  },
+  "spacing": {
+    "0": {
+      "value": "0px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[0]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:4",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:2"
+      }
+    },
+    "2": {
+      "value": "2px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[2]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:6",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:4"
+      }
+    },
+    "4": {
+      "value": "4px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[4]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:7",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:5"
+      }
+    },
+    "6": {
+      "value": "6px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[6]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:8",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:6"
+      }
+    },
+    "8": {
+      "value": "8px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[8]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:9",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:7"
+      }
+    },
+    "10": {
+      "value": "10px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[10]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:10",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:8"
+      }
+    },
+    "12": {
+      "value": "12px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[12]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:11",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:9"
+      }
+    },
+    "14": {
+      "value": "14px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[14]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:12",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:10"
+      }
+    },
+    "16": {
+      "value": "16px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[16]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:13",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:11"
+      }
+    },
+    "20": {
+      "value": "20px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[20]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:14",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:13"
+      }
+    },
+    "24": {
+      "value": "24px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[24]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:15",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:14"
+      }
+    },
+    "32": {
+      "value": "32px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[32]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:16",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:16"
+      }
+    },
+    "40": {
+      "value": "40px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[40]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:17",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:18"
+      }
+    },
+    "48": {
+      "value": "48px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[48]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:18",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:19"
+      }
+    },
+    "56": {
+      "value": "56px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[56]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:19",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:20"
+      }
+    },
+    "64": {
+      "value": "64px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[64]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:20",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:21"
+      }
+    },
+    "72": {
+      "value": "72px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[72]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:21",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:22"
+      }
+    },
+    "80": {
+      "value": "80px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "primitive[80]",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:22",
+        "primitive": "montage-web-main/packages/theme/src/theme/primitive/index.ts:23"
+      }
+    },
+    "0.5": {
+      "value": "0.5px",
+      "usage": "간격 단계. 용도는 문서에 설명 없음",
+      "source": {
+        "expr": "'0.5px'",
+        "file": "montage-web-main/packages/theme/src/theme/spacing/index.ts:5"
+      }
+    }
+  }
+}

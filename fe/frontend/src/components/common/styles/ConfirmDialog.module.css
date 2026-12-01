@@ -1,0 +1,34 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-16);
+  background: var(--color-effect-dimmer-primary);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-24);
+  border-radius: var(--radius-24);
+  background: var(--color-surface-elevated-primary);
+  color: var(--color-foreground-neutral-primary);
+  box-shadow: var(--elevation-normal-xlarge);
+}
+
+.description {
+  color: var(--color-foreground-neutral-secondary);
+  word-break: keep-all;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-8);
+}

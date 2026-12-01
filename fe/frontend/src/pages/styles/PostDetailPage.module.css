@@ -1,0 +1,185 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.back {
+  align-self: flex-start;
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.back:hover {
+  color: var(--color-foreground-neutral-primary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: var(--spacing-24);
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  padding: var(--spacing-40);
+  border: 1px solid var(--color-line-neutral-tertiary);
+  border-radius: var(--radius-16);
+  background: var(--color-surface-neutral-primary);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+.category {
+  padding: var(--spacing-4) var(--spacing-10);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-brand-subtle);
+  color: var(--color-foreground-brand-primary);
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-8);
+}
+
+.danger {
+  color: var(--color-foreground-negative-primary);
+}
+
+.dangerSolid {
+  background: var(--color-foreground-negative-primary);
+}
+
+.dangerSolid:hover,
+.dangerSolid:active {
+  background: var(--color-foreground-negative-strong);
+}
+
+.confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16);
+  border: 1px solid var(--color-line-negative-primary);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-negative-primary);
+}
+
+.confirmText {
+  margin-top: var(--spacing-2);
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.confirmError {
+  margin-top: var(--spacing-4);
+  color: var(--color-foreground-negative-strong);
+}
+
+.confirmActions {
+  display: flex;
+  gap: var(--spacing-8);
+}
+
+.title {
+  word-break: keep-all;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+  padding-bottom: var(--spacing-20);
+  border-bottom: 1px solid var(--color-line-neutral-tertiary);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-9999);
+  background: var(--color-surface-brand-primary);
+  color: var(--color-static-white);
+}
+
+.dates {
+  display: flex;
+  gap: var(--spacing-12);
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.reference {
+  display: flex;
+  gap: var(--spacing-8);
+  min-width: 0;
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.reference a {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-foreground-brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.side {
+  position: sticky;
+  top: 88px;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 좁은 화면에서는 본문 → AI 요약 → 퀴즈 → 댓글 순서로 놓는다 */
+  .main {
+    display: contents;
+  }
+
+  .main > * {
+    order: 3;
+  }
+
+  .main > .article {
+    order: 1;
+  }
+
+  .side {
+    position: static;
+    order: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .article {
+    padding: var(--spacing-24) var(--spacing-20);
+  }
+}

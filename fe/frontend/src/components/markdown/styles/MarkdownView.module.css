@@ -1,0 +1,107 @@
+.markdown {
+  color: var(--color-foreground-neutral-primary);
+  overflow-wrap: anywhere;
+}
+
+.markdown > * {
+  margin: 0;
+}
+
+.markdown > * + * {
+  margin-top: var(--spacing-16);
+}
+
+.markdown > .heading {
+  margin-top: var(--spacing-32);
+}
+
+.markdown > .heading:first-child {
+  margin-top: 0;
+}
+
+.markdown > .heading + * {
+  margin-top: var(--spacing-12);
+}
+
+.markdown a {
+  color: var(--color-foreground-brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inlineCode,
+.codeBlock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'D2Coding', monospace;
+}
+
+.inlineCode {
+  padding: var(--spacing-2) var(--spacing-6);
+  border-radius: var(--radius-5);
+  background: var(--color-surface-neutral-secondary);
+}
+
+.codeBlock {
+  padding: var(--spacing-16) var(--spacing-20);
+  border: 1px solid var(--color-line-neutral-tertiary);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-neutral-secondary);
+  color: var(--color-foreground-neutral-primary);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.codeWrap {
+  margin: 0;
+}
+
+.codeLang {
+  display: inline-block;
+  padding: var(--spacing-4) var(--spacing-12);
+  border: 1px solid var(--color-line-neutral-tertiary);
+  border-bottom: 0;
+  border-radius: var(--radius-8) var(--radius-8) 0 0;
+  background: var(--color-surface-neutral-strong);
+  color: var(--color-foreground-neutral-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-transform: lowercase;
+}
+
+.hasLang {
+  border-top-left-radius: 0;
+}
+
+.quote {
+  padding: var(--spacing-4) 0 var(--spacing-4) var(--spacing-16);
+  border-left: 3px solid var(--color-line-brand-strong);
+  color: var(--color-foreground-neutral-secondary);
+}
+
+.list {
+  padding-left: var(--spacing-24);
+}
+
+.list > li + li {
+  margin-top: var(--spacing-4);
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: var(--spacing-8) 0;
+  border: 1px solid var(--color-line-neutral-tertiary);
+  border-radius: var(--radius-12);
+}
+
+.imageFallback {
+  display: inline-block;
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--radius-6);
+  background: var(--color-surface-neutral-secondary);
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--color-line-neutral-primary);
+}

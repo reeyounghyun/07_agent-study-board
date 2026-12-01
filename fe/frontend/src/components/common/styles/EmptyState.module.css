@@ -1,0 +1,23 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-64) var(--spacing-24);
+  border: 1px dashed var(--color-line-neutral-primary);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-neutral-primary);
+  text-align: center;
+}
+
+.title {
+  color: var(--color-foreground-neutral-primary);
+}
+
+.description {
+  color: var(--color-foreground-neutral-tertiary);
+}
+
+.action {
+  margin-top: var(--spacing-12);
+}
