@@ -1,0 +1,9 @@
+README.md
+
+fe/montage-web-main/
+fe/.vscode/
+fe/package-lock.json
+
+**/.env
+**/.env.*
+**/application-secret.yaml
